@@ -58,6 +58,8 @@ bash examples/test_run.sh
 PLIP_CMD=plip bash examples/test_run.sh
 ```
 
+[中文手册](bohrium/docs/help.zh.md) · [英文手册](bohrium/docs/help.en.md)
+
 ## 如何解读结果
 
 - `interactions.csv`：每行一个相互作用——类型（中英）、配体、残基（链 + 编号）、
@@ -100,7 +102,7 @@ streamlit run app_streamlit.py
 ## 发布到玻尔
 
 见 [`bohrium/bohrium-publish.md`](bohrium/bohrium-publish.md)（清单 + `bohr` 命令），
-App 元数据见 [`bohrium/app.json`](bohrium/app.json)。玻尔注册镜像名：
+App 元数据见 [`bohrium/app.json`](bohrium/app.json)。[玻尔 App](https://www.bohrium.com/apps/plip) 的 1.0.1 版本使用下列镜像。
 `zhuyan/plip-bohrium-app:1.0`。
 
 核心模式：**我们只做应用、发布镜像；用户在玻尔上自己开节点、用玻尔算力跑，
