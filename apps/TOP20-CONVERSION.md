@@ -1,29 +1,29 @@
-# ProteinIQ 历史热度前 20 转换清单
+# 历史热度前 20 工具转换清单
 
 以 2026-12-01 归档的工具覆盖表 `historical_rank` 为排序依据，沿用归档中的历史名次。每个 App 独立构建专属镜像。玻尔开发者页面的来源只填写开源 GitHub 仓库。
 
 | 历史排名 | 来源工具 | 我方代码 / 玻尔 App | 状态或待核对项 |
 | ---: | --- | --- | --- |
-| 1 | [Open Babel](https://proteiniq.io/app/open-babel) | [代码](open-babel/) · [广场](https://www.bohrium.com/apps/open-babel) | 此前发布已核验，本轮复查 1.0.0 已发布、App 已上线。兼容差异见既有验收。 |
-| 2 | [PDBFixer](https://proteiniq.io/app/pdb-fixer) | — | 结构修复可单独评估。完整同构包括定点改造输入，和结构整理分开验收。 |
-| 3 | [Ramachandran plot](https://proteiniq.io/app/ramachandran-plot) | [代码](ramachandran-plot/) · [广场](https://www.bohrium.com/apps/ramachandran-plot) | 此前发布已核验，本轮复查 1.0.0 已发布、App 已上线。兼容差异见既有验收。 |
-| 4 | [Protein to DNA converter](https://proteiniq.io/app/protein-to-dna) | — | 包含面向宿主的序列优化和合成准备，暂停该转换。 |
-| 5 | [PROPKA 3](https://proteiniq.io/app/propka) | [代码](propka/) · [广场](https://www.bohrium.com/apps/propka) | 本轮已发布并复查上线，详见下方验收。 |
-| 6 | [MolProbity](https://proteiniq.io/app/molprobity) | — | 核对上游版本、可再分发依赖及原生结构质量统计。 |
-| 7 | [Boltz-2](https://proteiniq.io/app/boltz-2) | [既有代码](boltz2/) | 仓库已有 boltz2。玻尔版本页未能确认我方管理记录，GPU 镜像与发布仍未核实。 |
-| 8 | [Hydropathy plot](https://proteiniq.io/app/hydropathy-plot) | [代码](hydropathy-plot/) · [广场](https://www.bohrium.com/apps/hydropathy-plot) | 此前发布已核验，本轮复查 1.0.0 已发布、App 已上线。兼容差异见既有验收。 |
-| 9 | [SASA calculator](https://proteiniq.io/app/sasa-calculator) | [代码](sasa-calculator/) · [广场](https://www.bohrium.com/apps/sasa-calculator) | 此前发布已核验，本轮复查 1.0.0 已发布、App 已上线。兼容差异见既有验收。 |
-| 10 | [DSSP](https://proteiniq.io/app/dssp) | — | 以原生 DSSP 的 mmCIF 结果为基准，核对残基映射和各输出格式。 |
-| 11 | [ESMFold](https://proteiniq.io/app/esmfold) | — | 先查已有开发者 App、上游模型许可及权重、GPU 路径。 |
-| 12 | [AlphaFold2](https://proteiniq.io/app/alphafold-2) | — | 来源链接为 ColabFold。先分清来源版本、参数和权重许可。 |
-| 13 | [Chou-Fasman](https://proteiniq.io/app/chou-fasman) | — | 先比对来源的倾向值、延伸规则和重叠区处理。 |
-| 14 | [PeptideBuilder](https://proteiniq.io/app/peptidebuilder) | — | 复核结构输入、坐标参数及输出格式。 |
-| 15 | [SDF to PDB Converter](https://proteiniq.io/app/sdf-to-pdb) | — | 验证记录拆分、自动或指定原子类型及链标识。 |
-| 16 | [Hydrophobicity plot](https://proteiniq.io/app/hydrophobicity-plot) | — | 与第 8 名区分，分别核对比例尺、窗口和输出。 |
-| 17 | [PDB to FASTA converter](https://proteiniq.io/app/pdb-to-fasta) | [代码](pdb-to-fasta/) · [广场](https://www.bohrium.com/apps/pdb-to-fasta) | 此前发布已核验，本轮复查 1.0.0 已发布、App 已上线。兼容差异见既有验收。 |
-| 18 | [IQ-TREE](https://proteiniq.io/app/iq-tree) | — | 核对原生版本、模型选项、树结果和随机性。 |
-| 19 | [RNAfold](https://proteiniq.io/app/rnafold) | — | 核对序列批量、可选结构限制及结构/能量产物。 |
-| 20 | [Aggrescan3D](https://proteiniq.io/app/aggrescan3d) | — | 当前来源链接是 Bitbucket，须核对可接受的开源 GitHub 来源及版本。 |
+| 1 | Open Babel | [代码](open-babel/) · [广场](https://www.bohrium.com/apps/open-babel) | 此前发布已核验，本轮复查 1.0.0 已发布、App 已上线。兼容差异见既有验收。 |
+| 2 | PDBFixer | — | 结构修复可单独评估。完整同构包括定点改造输入，和结构整理分开验收。 |
+| 3 | Ramachandran plot | [代码](ramachandran-plot/) · [广场](https://www.bohrium.com/apps/ramachandran-plot) | 此前发布已核验，本轮复查 1.0.0 已发布、App 已上线。兼容差异见既有验收。 |
+| 4 | Protein to DNA converter | — | 包含面向宿主的序列优化和合成准备，暂停该转换。 |
+| 5 | PROPKA 3 | [代码](propka/) · [广场](https://www.bohrium.com/apps/propka) | 本轮已发布并复查上线，详见下方验收。 |
+| 6 | MolProbity | — | 核对上游版本、可再分发依赖及原生结构质量统计。 |
+| 7 | Boltz-2 | [既有代码](boltz2/) | 仓库已有 boltz2。玻尔版本页未能确认我方管理记录，GPU 镜像与发布仍未核实。 |
+| 8 | Hydropathy plot | [代码](hydropathy-plot/) · [广场](https://www.bohrium.com/apps/hydropathy-plot) | 此前发布已核验，本轮复查 1.0.0 已发布、App 已上线。兼容差异见既有验收。 |
+| 9 | SASA calculator | [代码](sasa-calculator/) · [广场](https://www.bohrium.com/apps/sasa-calculator) | 此前发布已核验，本轮复查 1.0.0 已发布、App 已上线。兼容差异见既有验收。 |
+| 10 | DSSP | — | 以原生 DSSP 的 mmCIF 结果为基准，核对残基映射和各输出格式。 |
+| 11 | ESMFold | — | 先查已有开发者 App、上游模型许可及权重、GPU 路径。 |
+| 12 | AlphaFold2 | — | 来源链接为 ColabFold。先分清来源版本、参数和权重许可。 |
+| 13 | Chou-Fasman | — | 先比对来源的倾向值、延伸规则和重叠区处理。 |
+| 14 | PeptideBuilder | — | 复核结构输入、坐标参数及输出格式。 |
+| 15 | SDF to PDB Converter | — | 验证记录拆分、自动或指定原子类型及链标识。 |
+| 16 | Hydrophobicity plot | — | 与第 8 名区分，分别核对比例尺、窗口和输出。 |
+| 17 | PDB to FASTA converter | [代码](pdb-to-fasta/) · [广场](https://www.bohrium.com/apps/pdb-to-fasta) | 此前发布已核验，本轮复查 1.0.0 已发布、App 已上线。兼容差异见既有验收。 |
+| 18 | IQ-TREE | — | 核对原生版本、模型选项、树结果和随机性。 |
+| 19 | RNAfold | — | 核对序列批量、可选结构限制及结构/能量产物。 |
+| 20 | Aggrescan3D | — | 当前来源链接是 Bitbucket，须核对可接受的开源 GitHub 来源及版本。 |
 
 既有应用的历史版本、上架和兼容差异见[此前批量验收](BATCH-10-VERIFICATION.md)。
 
@@ -39,7 +39,7 @@
 | 应用版本 | [1.0.0 已发布](https://www.bohrium.com/developer/detail/propka?tab=versions)，绑定同一专属项目镜像、`/app/launching.py` 和 `/usr/local/bin/python3` |
 | 网页表单 | [测试版 502473](https://www.bohrium.com/apps/propka/job?type=app&deploymentId=502473&mode=debug)，13 个可见字段、上传扩展名和默认值已核对 |
 | 云端计算 | 文件样例任务 `6c1e872eb9ad49c89209de938164f94c`，PDB 编号任务 `a4706c436ca24b39b51a70b6bcca964a`。两项退出码 0，提交时 c1_m2_cpu 单价为 0.00 元/小时 |
-| 双语内容 | 镜像和 App 的中英文手册按原说明逐节同步，使用手册省略来源章节。玻尔操作差异记录在介绍页。开源项目链接置于介绍页 |
+| 双语内容 | 镜像和 App 的中英文手册均包含参数、结果与示例。操作说明已按玻尔界面核对。开源项目链接置于介绍页 |
 | 公开上架 | [App 详情](https://www.bohrium.com/apps/propka)可访问，App 广场检索返回同一应用标识 `propka` |
 
 ### 输入与计算对齐

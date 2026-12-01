@@ -19,17 +19,17 @@ The result is a structure-based estimate, not a direct measurement or a constant
 
 ## How to use PROPKA online
 
-ProteinIQ runs PROPKA 3.5.1 on one uploaded PDB, ENT or mmCIF structure or one structure fetched from RCSB PDB per job. Use Batch mode to analyze multiple files as separate jobs. Each completed job returns a searchable pKa table, a CSV file, and the native `.pka` report, with optional chain selection, residue targeting, and coupled-group reporting.
+Each job runs PROPKA 3.5.1 on one uploaded PDB, ENT or mmCIF structure or one structure fetched from RCSB PDB. Submit multiple files as separate jobs. Each completed job returns a downloadable pKa table (CSV) and the native `.pka` report, with optional chain selection, residue targeting, and coupled-group reporting.
 
 ### Inputs
 
 | Input | Accepted data | Limits and checks |
 | --- | --- | --- |
-| `Protein Structure` | One PDB, ENT or mmCIF (`.cif`) file, or an RCSB PDB identifier such as `1UBQ` | One structure per job, up to 50 MB. Use Batch mode for multiple files. |
+| `Protein Structure` | One PDB, ENT or mmCIF (`.cif` or `.mmcif`) file, or an RCSB PDB identifier such as `1UBQ` | Use a file or an identifier. Each job processes one structure. The program accepts files up to 50 MiB, subject to the Bohrium upload limit. |
 
-Each uploaded file is one PROPKA run, read as PROPKA reads it, so several structures pasted into one file are analyzed together as one structure, and a residue present in each copy appears once per copy. Upload them as separate files in Batch mode to get one result per structure. If PROPKA finds no protein or ligand atoms it can read, or no titratable group to predict, the job stops with a message on the structure.
+Each uploaded file is one PROPKA run, read as PROPKA reads it, so several structures pasted into one file are analyzed together as one structure, and a residue present in each copy appears once per copy. Submit each file separately to get one result per structure. If PROPKA finds no protein or ligand atoms it can read, or no titratable group to predict, the job stops with a message on the structure.
 
-PROPKA reads PDB files, so an mmCIF upload is converted to PDB records first, and the conversion is noted in `run.log`. The conversion keeps every model, author chain IDs and residue numbers. Structures that PDB format cannot hold, such as chains with two-character IDs from large complexes, are refused before submission with export guidance.
+PROPKA reads PDB files, so an mmCIF upload is converted to PDB records first, and the conversion is noted in `run.log`. The conversion retains models, author chain IDs, and residue numbers that PDB can represent. For files with chain IDs that exceed PDB field widths, convert them in advance and retain a mapping.
 
 Protein-ligand complexes can be submitted as a single PDB or mmCIF structure. Ligand rows are returned only for chemical groups that PROPKA recognizes and parameterizes. Structures exported from modeling or simulation software often fill the element and formal charge columns with values such as `O1-` or `N1+`. PROPKA identifies atoms from their names and does not read these columns, so such files run as submitted.
 
@@ -37,21 +37,21 @@ Protein-ligand complexes can be submitted as a single PDB or mmCIF structure. Li
 
 | Setting | Default | Behavior |
 | --- | --- | --- |
-| `Restrict to chains` | All chains | Accepts chain identifiers separated by commas or spaces, such as `A,B`. Use `blank` for PDB records without a chain ID. Only the selected chains are included. Chains that are not in the structure are ignored with a warning; if none of them is, the form asks for another selection. |
-| `Titrate only residues` | All recognized groups | Accepts `chain:resnum` selectors separated by commas or spaces, such as `A:35 A:52`. Negative residue numbers are supported; use `blank:-1` for residue -1 in a blank chain. Unselected groups are made non-titratable, so this is not merely a table filter. Selectors not in the structure are ignored with a warning; if none is, the form asks for another selection. |
+| `Restrict to chains` | All chains | Accepts chain identifiers separated by commas or spaces, such as `A,B`. Use `blank` for PDB records without a chain ID. Only the selected chains are included. Chains that are not in the structure are ignored with a warning; if none of them is, the job requests another selection. |
+| `Titrate only residues` | All recognized groups | Accepts `chain:resnum` selectors separated by commas or spaces, such as `A:35 A:52`. Negative residue numbers are supported; use `blank:-1` for residue -1 in a blank chain. Unselected groups are made non-titratable, so this is not merely a table filter. Selectors not in the structure are ignored with a warning; if none is, the job requests another selection. |
 | `Show coupled residues` | Off | Runs PROPKA's coupled-group display mode. For coupled groups, the pKa values written to the report come from the swapped-interaction arrangement, so rows can differ from a default run. Summary-row coupling notes are preserved in the results table when PROPKA returns them. |
 | `Keep input protons` | Off | Preserves hydrogen atoms already present in the input instead of discarding them during parsing. Enable it only when the submitted proton placement is intentional. |
 | `pH` | 7.0 | Passes PROPKA's target-pH option for stability-related calculations. In the pinned PROPKA 3.5.1 release, changing this value does not change the site pKa table or native report; use it for source compatibility rather than protonation assignment. |
 | `Folding profile window` | 0 to 14, step 1 | Selects the pH range and display interval used for folding-profile rows in each native `.pka` report. |
 | `Stability calculation grid` | 0 to 14, step 0.1 | Sets the pH range and resolution used for native stability and charge calculations. Finer steps increase the number of evaluated points. |
 
-An empty chain or residue field keeps the standard full-structure calculation. A residue selector must identify a group that PROPKA treats as titratable. Selecting an alanine or another unsupported site returns an input error rather than an empty result, with a button that clears `Titrate only residues` and runs the full structure.
+An empty chain or residue field keeps the standard full-structure calculation. A residue selector should identify a group that PROPKA treats as titratable. To calculate the full structure again, clear `Titrate only residues` and resubmit.
 
 ### Results
 
-The `Results` tab contains one row per reported protein residue, terminal group, or ligand-derived site. Rows follow PROPKA's native order, so `N+` terminal rows appear after the side-chain rows.
+The results table contains one row per reported protein residue, terminal group, or ligand-derived site. Rows follow PROPKA's native order, so `N+` terminal rows appear after the side-chain rows.
 
-In Batch mode, each structure runs as a separate job with its own results and status. A failed structure does not remove results from successful jobs.
+Each structure runs as a separate job with its own results and status. A failed structure does not remove results from successful jobs.
 
 | Column | Meaning |
 | --- | --- |
@@ -101,7 +101,7 @@ The benchmark errors reported for the method are roughly 0.65 to 1.00 pKa units 
 
 ### Reading the determinants table in the .pka report
 
-The `Results` table gives the final pKa and shift. The native `.pka` file shows where they come from: one block per group with a `BURIED` percentage and five contribution columns, followed by one extra line for each interacting partner. Every contribution is in pKa units and is added directly to the model pKa. Asp58 in ubiquitin shows the pattern:
+The results table gives the final pKa and shift. The native `.pka` file shows where they come from: one block per group with a `BURIED` percentage and five contribution columns, followed by one extra line for each interacting partner. Every contribution is in pKa units and is added directly to the model pKa. Asp58 in ubiquitin shows the pattern:
 
 | Term | Value | Partner or count in the report |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ PROPKA reports pKa values rather than a protonated coordinate file. For a PQR st
 
 ### Folding profile, charge profile, and pI
 
-The end of the `.pka` file holds two pH scans that are not in the `Results` table. The first, headed "Free energy of folding (kcal/mol) as a function of pH (using neutral reference)", is the ionization contribution to folding stability: how much the predicted pKa values of the folded protein differ from the model values of the unfolded one at each pH. It is not the total stability of the protein. For `1UBQ` it reads 4.76 at pH 2, 2.55 at pH 4, 1.14 at pH 7, and about 1.0 from pH 10 to 12.
+The end of the `.pka` file holds two pH scans that are not in the results table. The first, headed "Free energy of folding (kcal/mol) as a function of pH (using neutral reference)", is the ionization contribution to folding stability: how much the predicted pKa values of the folded protein differ from the model values of the unfolded one at each pH. It is not the total stability of the protein. For `1UBQ` it reads 4.76 at pH 2, 2.55 at pH 4, 1.14 at pH 7, and about 1.0 from pH 10 to 12.
 
 Only the shape of this curve and its minimum carry meaning. Positive values do not say that ubiquitin is unfolded, and the report prints "Could not determine the pH-range where the free energy is negative" for it.
 
@@ -188,7 +188,9 @@ The compact, single-chain ubiquitin structure demonstrates the standard full-str
 - **Input**: Ubiquitin from RCSB PDB `1UBQ`, chain A
 - **Settings**: Defaults
 
-![PROPKA 3 Results table for ubiquitin 1UBQ showing residue pKa, model pKa, and shift columns](https://proteiniq.io/images/docs/propka-example-ubiquitin-pka-table.webp)
+| Residue | Predicted pKa | Model pKa | Shift |
+| --- | --- | --- | --- |
+| Asp58 | 2.99 | 3.80 | -0.81 |
 
 PROPKA returned 26 ionizable groups with predicted pKa values from 2.99 to 12.76. Asp58 appears at pKa 2.99 with a shift of -0.81. The values apply to the submitted crystal conformation and do not include conformational sampling.
 
@@ -199,7 +201,10 @@ The targeted lysozyme run compares two well-known catalytic carboxylates while e
 - **Input**: Hen egg-white lysozyme from RCSB PDB `2LZT`
 - **Non-default settings**: `Restrict to chains` = `A`; `Titrate only residues` = `A:35,A:52`
 
-![PROPKA 3 Results table for lysozyme 2LZT showing Asp52 and Glu35 predicted pKa values and shifts](https://proteiniq.io/images/docs/propka-example-lysozyme-catalytic-residues.webp)
+| Residue | Predicted pKa | Model pKa | Shift |
+| --- | --- | --- | --- |
+| Glu35 | 6.52 | 4.50 | +2.02 |
+| Asp52 | 3.77 | 3.80 | -0.03 |
 
 Glu35 has a predicted pKa of 6.52, 2.02 units above its model pKa of 4.50. Asp52 is close to its model value at pKa 3.77 with a shift of -0.03. The contrast supports different modeled microenvironments, but it does not by itself establish a catalytic mechanism or experimental protonation state.
 
@@ -210,11 +215,17 @@ The HIV-1 protease complex shows protein groups from both chains together with s
 - **Input**: HIV-1 protease with MK1 from RCSB PDB `1HSG`, chains A and B
 - **Non-default setting**: `Show coupled residues` = enabled
 
-![PROPKA 3 Results table overview for the HIV-1 protease MK1 complex showing chain-specific protein pKa predictions](https://proteiniq.io/images/docs/propka-example-hiv-protease-complex-overview.webp)
+| Residue | Chain | Predicted pKa |
+| --- | --- | --- |
+| Asp25 | A | 4.35 |
+| Asp25 | B | 7.89 |
 
 The complete result contains 48 groups. Asp25 is predicted at pKa 4.35 in chain A and 7.89 in chain B for this submitted structure. Because the two catalytic Asp25 residues interact across the dimer interface and `Show coupled residues` was enabled, these values reflect PROPKA's coupled-group handling and should be read as a pair rather than as independent, fixed solution states.
 
-![PROPKA 3 Results table sorted to show MK1 ligand atoms N3 and N5 with pKa values and ligand atom types](https://proteiniq.io/images/docs/propka-example-hiv-protease-ligand-sites.webp)
+| Ligand atom | Atom type | Predicted pKa | Coupling note |
+| --- | --- | --- | --- |
+| MK1 N3 | `N33` | 11.23 | `N/A` |
+| MK1 N5 | `NAR` | 4.16 | `N/A` |
 
 The ligand-derived rows report MK1 N3 at pKa 11.23 with atom type `N33`, and MK1 N5 at pKa 4.16 with atom type `NAR`. `Coupling note` is `N/A` for both rows, so PROPKA did not return an alternative coupling note for these sites even though coupled-residue reporting was enabled.
 
@@ -237,7 +248,7 @@ The previous implementation scored 0.91, 0.97, 0.72 and 1.37 on the same four se
 
 ### Ligands and coupling
 
-PROPKA 3.1 extended the method to supported ionizable ligand groups, inductive interactions within ligands, interactions between multiple ligands, and detection of noncovalently coupled ionizable groups. ProteinIQ preserves the native ligand atom-type and coupling annotations in the result table and `.pka` report.
+PROPKA 3.1 extended the method to supported ionizable ligand groups, inductive interactions within ligands, interactions between multiple ligands, and detection of noncovalently coupled ionizable groups. The results table preserves the ligand atom types and coupling notes returned by PROPKA. The native `.pka` report provides the detailed annotations.
 
 For ligands, PROPKA 3.1 gave results similar to or better than PROPKA 2.0 except in a few cases (Søndergaard et al., 2011). PROPKA 2.0 was validated on 26 protein-ligand complexes and identified three of the four large protonation changes (more than 0.5 protons) seen experimentally in 14 trypsin and thrombin complexes (Bas et al., 2008).
 

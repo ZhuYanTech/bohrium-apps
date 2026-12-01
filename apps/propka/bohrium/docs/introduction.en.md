@@ -21,6 +21,6 @@ The result is a structure-based estimate, not a direct measurement or a constant
 
 ## Using the Bohrium app
 
-The user guide preserves the reference tool's instructions and examples. In Bohrium, upload one structure or enter one four-character PDB ID per job. Submit multiple structures as individual jobs. Download the CSV, native `.pka` report, and log from the job outputs. The guide's Batch mode, searchable table, and pre-submit prompts describe the reference tool's interface.
+In Bohrium, upload one structure or enter one four-character PDB ID per job. Submit multiple structures as individual jobs. Download the CSV, native `.pka` report, and log from the job outputs. The user guide explains the settings, how to read the results, and worked examples.
 
 Source: [jensengroup/propka](https://github.com/jensengroup/propka), pinned to 3.5.1, LGPL-2.1.

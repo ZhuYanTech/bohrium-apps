@@ -9,6 +9,6 @@ docker run --rm --platform linux/amd64 propka:1.0.0 bash examples/test_run.sh
 
 容器入口是 `/app/launching.py`，解释器是 `/usr/local/bin/python3`。
 
-[中文使用手册](bohrium/docs/help.zh.md)逐节翻译原使用说明，[英文使用手册](bohrium/docs/help.en.md)保留英文原文。玻尔实际操作见[应用介绍](bohrium/docs/introduction.zh.md#在玻尔上操作)。公开泛素结构 1UBQ 用于回归测试，样例沿用仓库已有的 RCSB 结构文件。
+[中文使用手册](bohrium/docs/help.zh.md)和[英文使用手册](bohrium/docs/help.en.md)提供参数说明、结果解读和示例。玻尔实际操作见[应用介绍](bohrium/docs/introduction.zh.md#在玻尔上操作)。公开泛素结构 1UBQ 用于回归测试，样例沿用仓库已有的 RCSB 结构文件。
 
 上游源码和许可证分别保存在 [jensengroup/propka v3.5.1](https://github.com/jensengroup/propka/tree/v3.5.1) 和 [LGPL-2.1](licenses/PROPKA-LGPL-2.1.txt)。
