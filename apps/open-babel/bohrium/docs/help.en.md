@@ -1,7 +1,29 @@
-## Inputs, settings and outputs
+# Open Babel molecular conversion guide
 
-Upload one file or paste one molecule string. Use a file for multiple molecules. Input auto-detection and mol output are defaults. Common format codes include smi, can, sdf, mol, mol2, pdb, pdbqt, xyz, cif, inchi, and cml. Coordinate options are none, 2d, and 3d. Hydrogen options are none, add, polar, nonpolar, delete, and delete_nonpolar. Leave pH blank to disable correction. Charges can be gasteiger. Force fields include MMFF94, MMFF94s, UFF, GAFF, and Ghemical. Minimization uses 250 steps by default and accepts 1 to 5,000. Download converted.<format> and run.log. CCO produces a MOL file with three heavy atoms.
+Convert molecular records between formats. Options generate coordinates, handle hydrogen atoms, calculate partial charges, or minimize with a molecular force field.
 
-Input files are limited to 10 MiB and conversion times out after 120 seconds. Auto-detection uses a recognized extension before inspecting the content. Force-field minimization requires 3D coordinates. Check the log for the actual arguments, warnings, and molecule count. A two-line SMILES file with `sdf`, `2d`, and `add` yields two records with explicit hydrogens.
+## Inputs
 
-[Open-source implementation](https://github.com/ZhuYanTech/bohrium-apps/tree/main/apps/open-babel) · [Upstream repository](https://github.com/openbabel/openbabel)
+Upload one file or paste one molecular string. Use a file for multiple molecules. Files are limited to 10 MiB. Auto-detection uses a recognized extension before inspecting content.
+
+## Settings
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| Input and output formats | `auto`, `mol` | Common codes are `smi`, `can`, `sdf`, `mol`, `mol2`, `pdb`, `pdbqt`, `xyz`, `cif`, `inchi`, and `cml`. Input additionally accepts `cdx` and output accepts `molreport`. Both support `fasta`. |
+| Coordinates | `none` | Choose `2d` or `3d` when needed. |
+| Hydrogen atoms and pH | `none`, blank pH | Hydrogen modes include `add`, `polar`, `nonpolar`, `delete`, and `delete_nonpolar`. Leave pH blank to disable correction. |
+| Partial charges | `none` | Select `gasteiger` to enable. |
+| Force field and steps | `none`, 250 | Choose `MMFF94`, `MMFF94s`, `UFF`, `GAFF`, or `Ghemical`. Minimization requires 3D coordinates and accepts 1–5000 steps. |
+
+## Output files
+
+Download `converted.<format>` and `run.log`. The log records conversion arguments, warnings, and record count.
+
+## Examples
+
+Paste ethanol SMILES `CCO` to get a MOL file with three heavy atoms. With a two-line SMILES file, output `sdf`, `2d`, and `add`, the output contains two records with explicit hydrogens.
+
+## Interpretation and limitations
+
+The output format may omit bond orders, coordinates, stereochemistry, or multiple records. Check the converted file and log. Conversions stop after 120 seconds.

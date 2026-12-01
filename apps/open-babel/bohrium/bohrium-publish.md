@@ -7,7 +7,7 @@ docker build --platform linux/amd64 -t open-babel:1.0.0 .
 docker run --rm --platform linux/amd64 open-babel:1.0.0 bash examples/test_run.sh
 ```
 
-首次部署时将此应用的镜像推送至自己的仓库。实际发布记录见[批量验收清单](../../BATCH-10-VERIFICATION.md)。
+首次部署时将此应用的镜像推送至自己的仓库。当前版本及测试页见下方链接。
 
 ```bash
 bohr image push open-babel:1.0.0 zhuyan-xlab/open-babel:1.0.0 --project-id <project-id> -o json

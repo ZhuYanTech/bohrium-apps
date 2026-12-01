@@ -1,7 +1,29 @@
-## 输入、参数和结果
+# Open Babel 分子格式转换使用手册
 
-上传一个文件或粘贴一条分子表达式。多分子请上传文件。默认自动检测，输出 mol。常用格式代码有 smi、can、sdf、mol、mol2、pdb、pdbqt、xyz、cif、inchi、cml。坐标填 none、2d 或 3d。氢原子处理填 none、add、polar、nonpolar、delete 或 delete_nonpolar。pH 留空时禁用。电荷可填 gasteiger。力场可填 MMFF94、MMFF94s、UFF、GAFF 或 Ghemical。最小化步数默认 250，可设 1 至 5,000。转换输出为 converted.<格式>，执行日志为 run.log。输入 CCO 可得到含 3 个重原子的 MOL 文件。
+把分子记录从一种格式写到另一种格式。可按需要生成坐标、处理氢原子、计算部分电荷或进行分子力场最小化。
 
-文件上限为 10 MiB，运行超时为 120 秒。自动检测优先使用已知扩展名，其次识别文件内容。力场最小化需要三维坐标。下载转换日志核对实际调用的选项、警告和分子数量。可上传两行 SMILES，选择 `sdf`、`2d` 和 `add`，得到两个含显式氢的记录。
+## 输入
 
-[开源实现](https://github.com/ZhuYanTech/bohrium-apps/tree/main/apps/open-babel) · [上游开源仓库](https://github.com/openbabel/openbabel)
+上传一个文件或粘贴一条分子文本，二选一。多分子用文件。文件不超过 10 MiB。自动检测优先使用已知扩展名，其次检查内容。
+
+## 设置
+
+| 设置 | 默认值 | 作用 |
+| --- | --- | --- |
+| 输入和输出格式 | `auto`，`mol` | 常用代码有 `smi`、`can`、`sdf`、`mol`、`mol2`、`pdb`、`pdbqt`、`xyz`、`cif`、`inchi`、`cml`。输入另含 `cdx`，输出另含 `molreport`。双方也支持 `fasta`。 |
+| 坐标 | `none` | 可选 `2d` 或 `3d`。 |
+| 氢原子与 pH | `none`，pH 留空 | 氢处理可用 `add`、`polar`、`nonpolar`、`delete`、`delete_nonpolar`。pH 留空不做校正。 |
+| 部分电荷 | `none` | 启用时用 `gasteiger`。 |
+| 力场与步数 | `none`，250 | 可选 `MMFF94`、`MMFF94s`、`UFF`、`GAFF`、`Ghemical`。最小化需三维坐标，步数为 1–5000。 |
+
+## 结果文件
+
+下载 `converted.<格式>` 和 `run.log`。日志记录转换参数、告警和记录数。
+
+## 示例
+
+粘贴乙醇 SMILES `CCO`，输出 MOL 可得到三个重原子。使用两行 SMILES 文件、输出 `sdf`、设为 `2d` 并开启 `add`，输出包含两个带显式氢的记录。
+
+## 结果解读与限制
+
+目标格式未必能保留键级、坐标、立体化学或多分子信息。检查转换产物和日志。转换超过 120 秒会停止。

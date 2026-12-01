@@ -1,7 +1,23 @@
-## Inputs, settings and outputs
+# Ramachandran plot guide
 
-Upload PDB, ENT, or mmCIF, or enter a four-character PDB ID. The first model is analyzed. Residues require a complete, connected backbone. Download a PNG plot and per-residue CSV. Reference densities use a 2° grid, so classifications near contours can differ from interpolated methods. For 1UBQ expect at least 70 measured residues and angles within −180° to 180°.
+Plot the protein backbone φ and ψ dihedral angles. Residue-specific reference distributions classify favored, allowed, and outlier locations.
 
-`ramachandran.csv` reports chain, residue ID, reference class, angles, density, and classification. `ramachandran.png` plots the distributions and observations. Density at or above 0.02 is favored. Allowed cutoffs are 0.0005 for general, 0.002 for cis-proline, and 0.001 for the other four classes. Values below the class cutoff are outliers. The 1UBQ mmCIF example yields 74 measurable residues.
+## Inputs
 
-[Open-source implementation](https://github.com/ZhuYanTech/bohrium-apps/tree/main/apps/ramachandran-plot) · [Upstream repository](https://github.com/rlabduke/rotarama_data)
+Upload PDB, ENT, CIF, mmCIF, or PDBx, or enter one four-character PDB ID. The first model is analyzed. A measurable residue must have a complete, connected backbone.
+
+## Settings
+
+Look up reference density on a 2° grid. Densities of at least 0.02 are favored. The allowed cutoff is 0.0005 for general residues, 0.002 for cis-proline, and 0.001 for each of the other four classes. Values below the class cutoff are outliers.
+
+## Output files
+
+`ramachandran.csv` contains chain, residue, reference class, φ, ψ, density, and classification. `ramachandran.png` plots observations and reference distributions.
+
+## Examples
+
+The `1UBQ` mmCIF example has 74 measurable residues with angles within −180° to 180°.
+
+## Interpretation and limitations
+
+Classification covers measurable residues. Termini, missing backbone atoms, and chain breaks can reduce coverage. Values near grid boundaries can differ from interpolation methods. Inspect outliers using the local structure or experimental density.

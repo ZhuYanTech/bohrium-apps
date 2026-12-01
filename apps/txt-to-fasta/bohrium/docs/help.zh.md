@@ -1,7 +1,28 @@
-## 输入、参数和结果
+# 文本转 FASTA 使用手册
 
-上传纯文本、FASTA、CSV/TSV，或粘贴单行文本。表格使用 sequence 或 seq 列，可选 name 或 id。多条记录及换行文本请上传。支持自动、空行、合并和自定义分组，输出标题、大小写及换行宽度可设。校验方式为 lenient、strict 或 off。可保留缺口和终止符。输入 1 mkt ayia 后得到 MKTAYIA，run.log 记录跳过原因。Word 和 PDF 请先提取为文本。
+将含序列、编号或标题的文本整理成 FASTA。每条记录由一行以 `>` 开头的标题和后续序列组成。
 
-默认自动分组、自动类型、保留可识别标题、转大写且不换行。需要合并一段没有标题的序列时选 `join`。自定义分组需填分隔符。表格文件的序列列为 `sequence` 或 `seq`。下载 `sequences.fasta` 与 `run.log`，对照记录数和被跳过的行。
+## 输入
 
-[开源实现](https://github.com/ZhuYanTech/bohrium-apps/tree/main/apps/txt-to-fasta)
+粘贴一行文本或上传 TXT、FASTA、SEQ、CSV、TSV。多段或多行通过文件上传。表格要求 `sequence` 或 `seq` 列，可另加 `name` 或 `id`。Word 或 PDF 先提取纯文本。
+
+## 设置
+
+| 设置 | 默认值 | 作用 |
+| --- | --- | --- |
+| 记录分组 | `auto` | 可选空行 `blank`、合并 `join` 或自定义 `custom`。自定义需要填写分隔符。 |
+| 序列类型 | `auto` | 可设 `dna`、`rna`、`nucleotide`、`protein`。 |
+| 命名、换行与大小写 | `input`，0，`upper` | 可用 `numbered` 编号，设置字符宽度，或选 `lower`、`original`。0 不换行。 |
+| 校验与缺口、终止符 | `lenient`，两项关闭 | 校验可用 `strict`、`off`。按需要保留缺口与终止符。 |
+
+## 结果文件
+
+下载 `sequences.fasta` 及 `run.log`。日志记录略过的条目和原因。
+
+## 示例
+
+输入 `1 mkt ayia` 得到 `MKTAYIA`。若无标题的序列被拆开，可用 `join` 合并后再检查产物。
+
+## 结果解读与限制
+
+文件扩展名只是名称。校验时检查 FASTA 标题、序列记录数和日志。字母过滤与分组设置会改变最终内容。

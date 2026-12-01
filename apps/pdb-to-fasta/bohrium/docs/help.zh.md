@@ -1,7 +1,29 @@
-## 输入、参数和结果
+# PDB 转 FASTA 使用手册
 
-上传 PDB/ENT 或输入四位 PDB 编号。序列来源填 observed 或 seqres，分子类型填 all、protein 或 nucleic。链号用逗号分隔，留空表示全部。编号间缺口可插入蛋白 X 或核酸 N。可包含已知修饰残基。标题填 id_chain、title_chain 或 chain。每行宽度为 0、60、80 或 100。用 1UBQ 可得到 A 链 76 个残基。
+从结构中按链提取序列。坐标记录和 SEQRES 记录的覆盖范围可能不同。
 
-`sequences.fasta` 每条链一个记录。默认取坐标、保留可识别修饰残基、每行 80 个字符。选择 `seqres` 时读取文件自身的 SEQRES 记录。要得到 1UBQ 的 A 链短标题及 60 字符换行，填写链 A，标题填 `chain`，宽度填 60。
+## 输入
 
-[开源实现](https://github.com/ZhuYanTech/bohrium-apps/tree/main/apps/pdb-to-fasta) · [上游开源仓库](https://github.com/biopython/biopython)
+上传 PDB 或 ENT 文件，或填一个四位 PDB 编号。每条符合筛选条件的链生成一条记录。
+
+## 设置
+
+| 设置 | 默认值 | 作用 |
+| --- | --- | --- |
+| 序列来源 | `observed` | `observed` 读取坐标。`seqres` 读取 SEQRES 声明。 |
+| 分子类型 | `all` | 可限制为蛋白质 `protein` 或核酸 `nucleic`。 |
+| 链编号 | 全部链 | 留空选全部，或用逗号分隔链标识。 |
+| 缺失及修饰残基 | 缺口关闭，保留已知修饰 | 填补编号缺口时蛋白质用 X，核酸用 N。可关闭已知修饰残基映射。 |
+| 标题和换行 | `id_chain`，80 | 标题支持 `id_chain`、`title_chain`、`chain`。每行 0、60、80 或 100 个字符，0 表示不换行。 |
+
+## 结果文件
+
+下载 `sequences.fasta`。标题行以 `>` 开头，后续行记录所选链序列。
+
+## 示例
+
+输入 `1UBQ`，默认得到 A 链 76 个残基。若需短标题和 60 字符换行，链填 A，标题选 `chain`，每行字符数填 60。
+
+## 结果解读与限制
+
+坐标序列中可能缺少未解析的残基。SEQRES 可能包含结构中没有坐标的残基。不存在指定链或没有符合设置的序列时会报错。

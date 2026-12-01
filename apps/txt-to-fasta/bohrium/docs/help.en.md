@@ -1,7 +1,28 @@
-## Inputs, settings and outputs
+# Text to FASTA guide
 
-Upload plain text, FASTA, CSV/TSV, or paste a single line. Tables use a sequence or seq column and optionally name or id. Upload multi-line or multi-record input. Group by auto, blank, join, or custom. Set naming, letter case, wrap width, and validation (lenient, strict, or off). Gaps and stops can be kept. Input 1 mkt ayia yields MKTAYIA. run.log records skipped records. Extract Word or PDF text before uploading.
+Turn text containing sequences, numbering, or headers into FASTA. Each record starts with a `>` header followed by sequence lines.
 
-The defaults use automatic grouping and type, preserve recognized names, and output unwrapped uppercase text. Select `join` to merge a headerless sequence. Custom grouping requires a delimiter. Tables must contain a `sequence` or `seq` column. Download `sequences.fasta` and `run.log` to check the record count and skipped inputs.
+## Inputs
 
-[Open-source implementation](https://github.com/ZhuYanTech/bohrium-apps/tree/main/apps/txt-to-fasta)
+Paste one line or upload TXT, FASTA, SEQ, CSV, or TSV. Use a file for multiple records or lines. Tables require `sequence` or `seq` and can include `name` or `id`. Extract plain text from Word or PDF first.
+
+## Settings
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| Record grouping | `auto` | Choose `blank` for blank-line grouping, `join` to combine, or `custom` with a separator. |
+| Sequence type | `auto` | Set `dna`, `rna`, `nucleotide`, or `protein` if needed. |
+| Names, wrapping, and case | `input`, 0, `upper` | Use `numbered` for generated IDs, set a width, or select `lower` or `original`. 0 disables wrapping. |
+| Validation, gaps, and stops | `lenient`, both off | Choose `strict` or `off` validation. Enable gap or stop-symbol preservation when needed. |
+
+## Output files
+
+Download `sequences.fasta` and `run.log`. The log records skipped records and reasons.
+
+## Examples
+
+Input `1 mkt ayia` yields `MKTAYIA`. If headerless sequence lines split into separate records, use `join` and inspect the output.
+
+## Interpretation and limitations
+
+The extension is only part of the filename. Verify FASTA headers, record count, and log. Validation and grouping settings can change the output.

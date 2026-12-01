@@ -1,7 +1,29 @@
-## 输入、参数和结果
+# 蛋白结构 RMSD 计算使用手册
 
-上传参考与待比较 PDB/mmCIF，或分别输入 PDB 编号。多个待比较结构可用 ZIP。默认使用 Cα、等权和首模型，先作 Kabsch 拟合。可分别设置拟合与测量原子和残基范围，按结构、链或显式链映射比较。原子按标识符对应。结果含总体及逐残基 CSV、变换 JSON 和可选拟合结构。同一 1UBQ 对比自身，Cα RMSD 约为 0 Å。
+均方根偏差（RMSD）度量已匹配原子的位置差异。刚体拟合可先去除整体旋转与平移。
 
-范围可写成 `1:76,80`。打开全部模型时，每个模型对单独输出。`rmsd.csv` 包含覆盖率、拟合原子数和位移，`per_residue.csv` 是逐残基结果，`rmsd_transformations.json` 保存旋转和平移。用 1UBQ 对比 1D3Z，默认设置下首模型 76 个 Cα 对应，约 0.5214 Å。
+## 输入
 
-[开源实现](https://github.com/ZhuYanTech/bohrium-apps/tree/main/apps/rmsd-calculator) · [上游开源仓库](https://github.com/biopython/biopython)
+参考和待比较结构各选上传 PDB、ENT、CIF、mmCIF、PDBx 文件或填写一个 PDB 编号。需要比较多个结构时，在比较端上传 ZIP。
+
+## 设置
+
+| 设置 | 默认值 | 作用 |
+| --- | --- | --- |
+| 测量原子和拟合原子 | `ca`，`same` | 测量可选 `ca`、`backbone`、`protein`、`heavy`、`all`。拟合可沿用或单独指定。 |
+| 比较方式与链映射 | `structure` | 也可选 `chain`，或选 `mapped` 并填类似 `A:X,B:Y` 的映射。 |
+| 模型与权重 | `first`，`uniform` | `all` 为所有模型对。权重可设 `mass`。 |
+| 拟合与测量残基范围 | 不限 | 可分别填 `1:76,80` 等范围。 |
+| 自动拟合及返回拟合结构 | 均开启 | 自动拟合使用 Kabsch 方法。可关闭拟合并比较原坐标。 |
+
+## 结果文件
+
+`rmsd.csv` 给出全局偏差、覆盖率和匹配数。`per_residue.csv` 给出逐残基结果。`rmsd_transformations.json` 保存平移和旋转。按设置附拟合后的结构。
+
+## 示例
+
+`1UBQ` 自比预期接近 0 Å。用默认参数与 `1D3Z` 第一模型相比，匹配 76 个 Cα，RMSD 约 0.5214 Å。
+
+## 结果解读与限制
+
+匹配按链、残基和原子标识进行。结合覆盖率解读 RMSD。少量匹配原子的低 RMSD 不代表全结构一致。拟合要求至少三个不共线的匹配原子。

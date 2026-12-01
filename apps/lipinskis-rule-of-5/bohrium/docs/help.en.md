@@ -1,7 +1,28 @@
-## Inputs, settings and outputs
+# Lipinski rule of five guide
 
-Upload SMI, SMILES, TXT, CSV, or TSV, or paste one SMILES. CSV/TSV may use smiles and name/id columns. The limits are 500 Da, 5, 5, and 10. A compound passes with zero or one violation. Invalid SMILES are marked individually. Aspirin gives 180.16 Da, LogP 1.31, one donor, and three acceptors. The screen does not replace absorption measurements.
+Check small-molecule properties using molecular weight, lipophilicity, hydrogen-bond donors, and hydrogen-bond acceptors.
 
-`lipinski.csv` retains the name and SMILES and reports all four calculated properties, violation count, decision, and parsing status. The thresholds are 500 Da for molecular weight, 5 for LogP, 5 donors, and 10 acceptors. Invalid rows remain in batch results with their parsing status.
+## Inputs
 
-[Open-source implementation](https://github.com/ZhuYanTech/bohrium-apps/tree/main/apps/lipinskis-rule-of-5) · [Upstream repository](https://github.com/rdkit/rdkit)
+Paste a single SMILES or upload SMI, SMILES, TXT, CSV, or TSV. Tables can include a `smiles` column and optional `name` or `id`. Use a file for batches.
+
+## Settings
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| Molecular weight | ≤ 500 Da | A value above the cutoff adds one violation. |
+| LogP | ≤ 5 | Uses the LogP calculated by RDKit. |
+| Hydrogen-bond donors | ≤ 5 | Counts donors from the molecular structure. |
+| Hydrogen-bond acceptors | ≤ 10 | Counts acceptors from the molecular structure. |
+
+## Output files
+
+`lipinski.csv` retains names and SMILES and reports calculated properties, violation count, pass status, and parsing status. Invalid SMILES are marked on their own rows.
+
+## Examples
+
+Aspirin reports 180.16 Da, LogP 1.31, one donor, and three acceptors.
+
+## Interpretation and limitations
+
+Zero or one violation passes. Verify absorption and bioavailability separately. Structure representation and calculation method can affect cross-tool comparisons.

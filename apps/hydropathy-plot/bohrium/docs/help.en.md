@@ -1,7 +1,25 @@
-## Inputs, settings and outputs
+# Protein hydropathy plot guide
 
-Upload FASTA/TXT/PDB, paste one protein sequence, or fetch FASTA by PDB ID. Upload a file for multiple sequences. Use an odd window from 5 to 21 (default 9). Each complete-window mean is assigned to its center. With MKTAYIAKQR and a window of 5, expect six scores starting at −0.44. Download the CSV and a PNG for each sequence.
+Calculate moving averages of consecutive residues on the Kyte–Doolittle scale. The result describes local hydropathy along the sequence.
 
-`hydropathy.csv` reports sequence ID, center position, center residue, and score. Each sequence gets its own `hydropathy_*.png`. For the ten-residue example, positions 3–8 score −0.44, 0.08, 1.22, 0.58, −0.48, and −1.12.
+## Inputs
 
-[Open-source implementation](https://github.com/ZhuYanTech/bohrium-apps/tree/main/apps/hydropathy-plot) · [Upstream repository](https://github.com/biopython/biopython)
+Upload FASTA, TXT, PDB, or ENT, paste one protein sequence, or enter a four-character PDB ID. Use a file for multiple sequences.
+
+## Settings
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| Sliding window | 9 | Choose an odd integer from 5 to 21. All residues in the window contribute equally. |
+
+## Output files
+
+`hydropathy.csv` reports sequence ID, center position, center residue, and mean score. Each sequence also gets a `hydropathy_*.png` plot.
+
+## Examples
+
+Use `MKTAYIAKQR` and a window of 5. Positions 3–8 score approximately −0.44, 0.08, 1.22, 0.58, −0.48, and −1.12.
+
+## Interpretation and limitations
+
+Only complete windows are evaluated, so both ends are omitted. Larger windows smooth the curve. Positive scores generally indicate relative hydrophobicity. A 19-residue window can help inspect transmembrane propensity. The plot alone cannot establish a membrane-spanning structure.

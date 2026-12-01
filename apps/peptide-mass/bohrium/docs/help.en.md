@@ -1,7 +1,29 @@
-## Inputs, settings and outputs
+# Peptide digest mass guide
 
-Upload FASTA/TXT, paste a protein sequence, or fetch FASTA by PDB ID. Set cleavage rule, 0–5 missed cleavages, mono/average mass, ion type, cysteine modification, methionine oxidation, mass range, and sorting. Trypsin and [M+H]⁺ are defaults. For AKR expect AK at 218.1499 and R at 175.1190. Cleavage rules are sequence-based approximations.
+Apply the selected cleavage rule to the input sequence and calculate peptide mass or mass-to-charge ratio. Missed cleavages allow fragments to span theoretical cleavage sites.
 
-Cleavage codes are `trypsin`, `trypsin_all`, `lys_c`, `arg_c`, `asp_n`, `glu_c_phosphate`, `glu_c_bicarbonate`, `chymotrypsin`, `pepsin`, `proteinase_k`, `cnbr`, and `formic_acid`. Ion codes are `h`, `neutral`, `minus_h`, `2h`, and `3h`. Cysteine options are `none`, `cam`, `cm`, `vp`, and `acrylamide`. Positions in `peptides.csv` are 1-based and values are reported to four decimal places.
+## Inputs
 
-[Open-source implementation](https://github.com/ZhuYanTech/bohrium-apps/tree/main/apps/peptide-mass)
+Upload FASTA or TXT, paste one protein sequence, or retrieve FASTA by a four-character PDB ID. Use a file for multiple sequences. The mass calculation requires standard amino acids.
+
+## Settings
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| Cleavage rule | `trypsin` | Other codes are `trypsin_all`, `lys_c`, `arg_c`, `asp_n`, `glu_c_phosphate`, `glu_c_bicarbonate`, `chymotrypsin`, `pepsin`, `proteinase_k`, `cnbr`, and `formic_acid`. |
+| Missed cleavages | 0 | Accepts 0–5. |
+| Mass and ion | `mono`, `h` | Choose `mono` or `average`. Ion codes are `h`, `neutral`, `minus_h`, `2h`, and `3h`. |
+| Residue modifications | None | Choose `none`, `cam`, `cm`, `vp`, or `acrylamide` for cysteine. Methionine oxidation is off by default. |
+| Mass range and sorting | Unrestricted, `position` | Set minimum or maximum mass or m/z. Sort by `position` or `mass`. |
+
+## Output files
+
+`peptides.csv` reports the protein ID, start and end positions, sequence, length, mass or m/z, and missed cleavages. Positions are 1-based. Masses are reported to four decimals.
+
+## Examples
+
+Use `AKR` with default trypsin and singly protonated ion settings. The results are 218.1499 for `AK` and 175.1190 for `R`.
+
+## Interpretation and limitations
+
+Cleavage is based on sequence rules. Actual digestion also depends on conditions and accessibility. Check proton count and charge when comparing multiply charged ions.

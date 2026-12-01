@@ -24,7 +24,7 @@ ZhuYanTech 在深势科技玻尔（Bohrium）平台上发布的所有开源应�
 典型串法：`boltz2` / `openfold3` 出结构 → `posebusters` 把关姿势质量 →
 `plip` 分析通过筛选的姿势的相互作用。中间这一步能挡掉大量无效的后续计算。
 
-新增的 10 个 CPU 应用及其测试页、镜像摘要和输出验算见[批量验收](apps/BATCH-10-VERIFICATION.md)。
+其他应用及其使用手册见[应用目录](apps/)。
 
 各应用的验证记录见各自目录下的 `VERIFICATION.md`：
 
@@ -96,9 +96,7 @@ Repository: https://github.com/ZhuYanTech/bohrium-apps
 Typical chain: `boltz2` / `openfold3` produce structures, `posebusters` filters out
 implausible poses, `plip` profiles the interactions of what survives.
 
-See [batch verification](apps/BATCH-10-VERIFICATION.md) for ten additional CPU apps,
-their test pages, image digests, and result checks. Individual verification records
-are also available in the relevant app directories.
+See the [app directories](apps/) for additional apps, their user guides, and available verification records.
 
 ## Adding a new app
 

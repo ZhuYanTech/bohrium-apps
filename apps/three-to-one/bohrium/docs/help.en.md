@@ -1,7 +1,27 @@
-## Inputs, settings and outputs
+# Three-to-one amino acid converter guide
 
-Upload TXT/FASTA/SEQ or paste one line of three-letter codes. Upload a file for multiple records. Delimiters include auto, space, hyphen, comma, tab, semicolon, and custom. Unknown options are x, skip, error, and bracket. Set output case, FASTA header preservation, and wrap width. Cys-Tyr-Ile-Gln-Asn-Cys-Pro-Leu-Gly gives CYIQNCPLG. Extract Word or PDF text first.
+Convert three-letter amino acid codes into a one-letter sequence.
 
-The defaults recognize whitespace, commas, and hyphens, convert unknown codes to X, preserve FASTA headers, and produce uppercase letters. With `custom`, delimiter `/`, and `bracket`, `Ala/unknown/Arg` yields `A[unknown]R`. Download `converted.txt` and check `run.log` for the unknown-code count.
+## Inputs
 
-[Open-source implementation](https://github.com/ZhuYanTech/bohrium-apps/tree/main/apps/three-to-one)
+Paste one line of three-letter codes or upload TXT, FASTA, or SEQ. Use a file for multiple records. Extract plain text from Word or PDF before uploading.
+
+## Settings
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| Input delimiter | `auto` | Choose `hyphen`, `space`, `comma`, `tab`, `semicolon`, or `custom`. The default custom separator is `/`. |
+| Unknown residues | `x` | Use X, `skip`, `error`, or preserve the original code in brackets with `bracket`. |
+| Case, FASTA headers, and line wrapping | Uppercase, keep headers, 0 | Choose lowercase, disable header preservation, or set a line width. Use 0 for no wrapping. |
+
+## Output files
+
+Download `converted.txt`. Check `run.log` for the number of unknown codes.
+
+## Examples
+
+`Cys-Tyr-Ile-Gln-Asn-Cys-Pro-Leu-Gly` yields `CYIQNCPLG`. With custom `/` and `bracket`, `Ala/unknown/Arg` yields `A[unknown]R`.
+
+## Interpretation and limitations
+
+The conversion operates on amino acid codes. Check the unknown-code policy. Nucleotide translation and reconstruction of chemical modifications require separate workflows.
