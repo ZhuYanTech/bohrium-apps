@@ -1,0 +1,22 @@
+ARG SDK_BASE
+FROM ${SDK_BASE}
+ARG APP_SOURCE_REF
+LABEL org.opencontainers.image.source="https://github.com/ZhuYanTech/bohrium-apps" \
+      org.opencontainers.image.revision="${APP_SOURCE_REF}"
+WORKDIR /app
+
+# Install only the native CLI, its linked libraries, and the packaged dictionaries.
+COPY bin/ /opt/dssp/bin/
+COPY lib/ /opt/dssp/lib/
+COPY data/ /opt/dssp/share/libcifpp/
+COPY licenses/ /usr/share/doc/dssp-native/
+COPY components/components.cif.gz.aa /opt/dssp/components/
+COPY components/components.cif.gz.ab /opt/dssp/components/
+COPY components/components.cif.gz.ac /opt/dssp/components/
+COPY components/components.cif.gz.ad /opt/dssp/components/
+COPY components/components.cif.gz.ae /opt/dssp/components/
+
+# Install the pinned mmCIF reader and the app entry point.
+COPY wheels/ /tmp/wheels/
+RUN python3 -m pip install --no-index --find-links /tmp/wheels 'gemmi==0.7.5' && rm -rf /tmp/wheels
+COPY launching.py tool.py /app/

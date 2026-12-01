@@ -2,6 +2,7 @@ import csv
 import gzip
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -77,6 +78,21 @@ def export_tables(coordinate_file: Path, output: Path) -> None:
             writer.writerows(zip(*fields.values(), strict=True))
 
 
+def native_environment(workspace: Path) -> dict[str, str] | None:
+    parts = sorted(Path("/opt/dssp/components").glob("components.cif.gz.*"))
+    if not parts:
+        return None
+    packed = workspace / "components.cif.gz"
+    with packed.open("wb") as combined:
+        for part in parts:
+            with part.open("rb") as stream:
+                shutil.copyfileobj(stream, combined)
+    with gzip.open(packed, "rb") as compressed, (workspace / "components.cif").open("wb") as raw:
+        shutil.copyfileobj(compressed, raw)
+    packed.unlink()
+    return {**os.environ, "LIBCIFPP_DATA_DIR": str(workspace)}
+
+
 def annotate(options, upload: Path | None, dictionary: Path | None, output: Path) -> None:
     coordinates, source_name, kind = load_coordinates(upload, options.pdb_id)
     if not coordinates.strip() or len(coordinates) > MAX_BYTES:
@@ -88,6 +104,7 @@ def annotate(options, upload: Path | None, dictionary: Path | None, output: Path
     warnings = []
     with TemporaryDirectory() as temporary:
         workspace = Path(temporary)
+        environment = native_environment(workspace)
         (workspace / f"input.{kind}").write_bytes(cleaned)
         if dictionary:
             with dictionary.open("rb") as stream:
@@ -108,7 +125,7 @@ def annotate(options, upload: Path | None, dictionary: Path | None, output: Path
         annotated.extend((f"input.{kind}", "annotated.cif"))
         with (output / "run.log").open("w", encoding="utf-8") as log:
             status = subprocess.run(
-                annotated, cwd=workspace, stdout=log, stderr=subprocess.STDOUT,
+                annotated, cwd=workspace, env=environment, stdout=log, stderr=subprocess.STDOUT,
             ).returncode
             annotated_cif = workspace / "annotated.cif"
             if status or not annotated_cif.is_file() or annotated_cif.stat().st_size == 0:
