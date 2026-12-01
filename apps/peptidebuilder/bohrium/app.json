@@ -6,6 +6,24 @@
   "display_name_en": "PeptideBuilder Idealized Peptide Geometry",
   "description_zh": "按固定构象预设展示短肽的理想化几何，导出 PDB 坐标及模型摘要。",
   "description_en": "Visualize idealized geometry for a short peptide using fixed conformational presets. Export PDB coordinates and a summary.",
-  "tags": ["肽链", "结构生物学", "教学"],
-  "docker": {"entrypoint": "/app/launching.py", "python_interpreter": "/usr/bin/python3", "image": "peptidebuilder:1.0"}
+  "tags": [
+    "肽链",
+    "结构生物学",
+    "教学"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/peptidebuilder:1.0",
+    "image_id": 204606,
+    "digest": "sha256:cb0b9ff6648414b20ce17c3336e35fe16437a5f9df5b386fdf9fed188f34005a",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/peptidebuilder",
+    "version": "1.0.0"
+  }
 }

@@ -6,11 +6,20 @@
   "display_name_en": "MOL2 to SMILES Converter",
   "description_zh": "将 Tripos MOL2 小分子结构转为带立体信息的规范化 SMILES，支持多记录和失败明细。",
   "description_en": "Convert Tripos MOL2 molecules to canonical isomeric SMILES with per-record results and a batch download.",
-  "tags": ["MOL2", "SMILES", "Format conversion"],
+  "tags": [
+    "MOL2",
+    "SMILES",
+    "Format conversion"
+  ],
   "docker": {
     "entrypoint": "/app/launching.py",
-    "python_interpreter": "/usr/bin/python3",
-    "image": "mol2-to-smiles:1.0"
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/mol2-to-smiles:1.0",
+    "image_id": 204605,
+    "digest": "sha256:4aaf4dd8f41708548849add2e814f9fe6b1786ff6ffe6c40f3538e2ae4716948",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
   },
   "upstream": {
     "repository": "https://github.com/rdkit/rdkit",
@@ -21,5 +30,10 @@
       "version": "3.1.1",
       "license": "GPL-2.0"
     }
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/mol2-to-smiles",
+    "version": "1.0.0"
   }
 }

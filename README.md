@@ -19,6 +19,9 @@
 
 | 玻尔 App | 已发布版本 | 源码目录 |
 | --- | --- | --- |
+| [PeptideBuilder 理想化肽链构象](https://www.bohrium.com/apps/peptidebuilder) | 1.0.0 | [apps/peptidebuilder/](apps/peptidebuilder/) |
+| [多格式转 FASTA](https://www.bohrium.com/apps/fasta-converter) | 1.0.0 | [apps/fasta-converter/](apps/fasta-converter/) |
+| [MOL2 转 SMILES](https://www.bohrium.com/apps/mol2-to-smiles) | 1.0.0 | [apps/mol2-to-smiles/](apps/mol2-to-smiles/) |
 | [PDBFixer 结构修复](https://www.bohrium.com/apps/pdb-fixer) | 1.0.0 | [apps/pdb-fixer/](apps/pdb-fixer/) |
 | [IQ-TREE 最大似然系统发育树](https://www.bohrium.com/apps/iq-tree) | 1.0.0 | [apps/iq-tree/](apps/iq-tree/) |
 | [PDB2PQR 静电参数化](https://www.bohrium.com/apps/pdb2pqr) | 1.0.0 | [apps/pdb2pqr/](apps/pdb2pqr/) |
@@ -67,10 +70,11 @@
 
 1. 在 `apps/` 下新建目录，名字用小写短横线，如 `apps/<name>/`。
 2. 每个应用自成一体，至少包含：
-   - `README.md`：这是什么、输入/输出、本地怎么跑、怎么发布到玻尔
-   - `Dockerfile`：任务镜像（版本钉死）
-   - `bohrium/bohrium-publish.md`：发布清单 + `bohr` 命令
-   - `bohrium/app.json`：App 元数据（中英描述、输入/输出 schema）
+   - `README.md` 说明应用用途和上游实现。
+   - `Dockerfile` 定义专属镜像和依赖版本。
+   - `launching.py` 声明玻尔表单和运行入口。
+   - `bohrium/app.json` 保存简介、标签、版本和镜像绑定。
+   - `bohrium/docs/` 保存中英文介绍及使用手册。
 3. 别在应用之间共用会变的代码；共用的说明只写在仓库根 README 这里。
 4. 构建并推送专属项目镜像，确认平台状态可用后绑定 App 版本。计算测试按发布要求安排。
 5. 上架后核对 App 广场中的标识、版本与 `bohrium/app.json`，更新本页中英文清单。
@@ -121,6 +125,9 @@ Bohrium Marketplace listings, public pages, and published versions were verified
 
 | Bohrium app | Published version | Source directory |
 | --- | --- | --- |
+| [PeptideBuilder Idealized Peptide Geometry](https://www.bohrium.com/apps/peptidebuilder) | 1.0.0 | [apps/peptidebuilder/](apps/peptidebuilder/) |
+| [Multi-format FASTA Converter](https://www.bohrium.com/apps/fasta-converter) | 1.0.0 | [apps/fasta-converter/](apps/fasta-converter/) |
+| [MOL2 to SMILES Converter](https://www.bohrium.com/apps/mol2-to-smiles) | 1.0.0 | [apps/mol2-to-smiles/](apps/mol2-to-smiles/) |
 | [PDBFixer Structure Repair](https://www.bohrium.com/apps/pdb-fixer) | 1.0.0 | [apps/pdb-fixer/](apps/pdb-fixer/) |
 | [IQ-TREE Maximum Likelihood Phylogeny](https://www.bohrium.com/apps/iq-tree) | 1.0.0 | [apps/iq-tree/](apps/iq-tree/) |
 | [PDB2PQR Electrostatics Preparation](https://www.bohrium.com/apps/pdb2pqr) | 1.0.0 | [apps/pdb2pqr/](apps/pdb2pqr/) |
@@ -164,10 +171,11 @@ See the [app directories](apps/) for usage guides and available verification rec
 
 1. Create `apps/<name>/` (lowercase, hyphenated).
 2. Each app is self-contained and must include at minimum:
-   - `README.md` — what it is, inputs/outputs, how to run locally, how to publish to Bohrium
-   - `Dockerfile` — the job image, with pinned versions
-   - `bohrium/bohrium-publish.md` — publish checklist + `bohr` commands
-   - `bohrium/app.json` — App metadata (zh/en description, input/output schema)
+   - `README.md` describes the app and its upstream implementation.
+   - `Dockerfile` defines the dedicated image and dependency versions.
+   - `launching.py` defines the Bohrium form and entry point.
+   - `bohrium/app.json` records descriptions, tags, version and image binding.
+   - `bohrium/docs/` contains the introduction and user guide in Chinese and English.
 3. Don't share mutable code between apps; shared guidance lives only in this root README.
 4. Build and push a dedicated project image. Confirm it is available before binding it to the app version. Run scientific tests when the release calls for them.
 5. After publication, verify the Marketplace identifier and version against `bohrium/app.json` and update both catalogs above.

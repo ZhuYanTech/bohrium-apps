@@ -6,11 +6,29 @@
   "display_name_en": "Multi-format FASTA Converter",
   "description_zh": "将 GenBank、FASTQ、比对文件、结构序列或表格转为 FASTA，统一处理命名、换行和字符。",
   "description_en": "Convert GenBank, FASTQ, alignments, structure sequences and tables to FASTA with configurable naming, wrapping and validation.",
-  "tags": ["FASTA", "Sequence formats", "Biopython"],
+  "tags": [
+    "FASTA",
+    "Sequence formats",
+    "Biopython"
+  ],
   "docker": {
     "entrypoint": "/app/launching.py",
-    "python_interpreter": "/usr/bin/python3",
-    "image": "fasta-converter:1.0"
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/fasta-converter:1.0",
+    "image_id": 204607,
+    "digest": "sha256:70ec1d56f69da9e8fef5bae1598cc332dfb4c0e11bec4d012b22ea5c3f595ffc",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
   },
-  "upstream": {"repository": "https://github.com/biopython/biopython", "version": "1.86", "license": "Biopython License Agreement; some files also BSD-3-Clause"}
+  "upstream": {
+    "repository": "https://github.com/biopython/biopython",
+    "version": "1.86",
+    "license": "Biopython License Agreement; some files also BSD-3-Clause"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/fasta-converter",
+    "version": "1.0.0"
+  }
 }
