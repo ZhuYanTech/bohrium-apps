@@ -47,7 +47,7 @@ OpenFold3 原生命令（供参考）：
   3  run_openfold 未安装或运行失败（含静默显存不足：退出码为 0 但无输出文件）
 
 OpenFold3 版本：只用 v0.5.0（Apache 2.0，代码与权重均可商用），检查点
-OpenBind-0 of3-ob-2025-06-30-174k.pt（约 2.29 GB），构建时烤进镜像，
+OpenBind-0 of3-ob-2025-06-30-174k.pt（约 2.29 GB），按分片预置在镜像内，
 运行时用 --inference-ckpt-path 显式指定，不依赖默认检查点名。
 """
 from __future__ import annotations
@@ -60,13 +60,16 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
+from contextlib import ExitStack
 from pathlib import Path
 
 OF3_VERSION = "0.5.0"
 CKPT_NAME = "of3-ob-2025-06-30-174k.pt"
 CKPT_SIZE = 2287872989
+CKPT_PART_COUNT = 4
 DEFAULT_CKPT_PATH = "/opt/openfold3-cache/of3-ob-2025-06-30-174k.pt"
 DEFAULT_MSA_SERVER_URL = "https://api.colabfold.com"
 QUERY_KEY = "query_1"
@@ -625,25 +628,44 @@ def write_report(out_dir: Path, summary: dict, rows: list[dict],
 
 # ---------------------------------------------------------------- 运行 OpenFold3
 
+def assemble_checkpoint(source: Path, destination: Path) -> None:
+    """将镜像中的检查点分片还原到任务临时目录。"""
+    try:
+        with destination.open("wb") as output:
+            for part in range(CKPT_PART_COUNT):
+                chunk = source.with_name(f"{source.name}.part.{part}")
+                with chunk.open("rb") as input_file:
+                    shutil.copyfileobj(input_file, output, length=1024 * 1024)
+        if destination.stat().st_size != CKPT_SIZE:
+            raise RuntimeError(f"检查点拼接后大小有误，预期 {CKPT_SIZE} 字节。")
+    except OSError as exc:
+        raise RuntimeError(f"无法还原镜像中的检查点：{exc}") from exc
+
+
 def run_openfold(openfold_cmd: str, query_path: Path, runner_path: Path,
                  ckpt_path: str, out_dir: Path, use_msa_server: bool,
                  use_templates: bool, model_seeds: int,
                  diffusion_samples: int, timeout: int = 7200) -> int:
     """调 run_openfold predict。返回进程退出码；找不到命令时抛 RuntimeError。"""
-    cmd = [openfold_cmd, "predict",
-           "--query-json", str(query_path),
-           "--inference-ckpt-path", ckpt_path,
-           "--use-msa-server", "True" if use_msa_server else "False",
-           "--use-templates", "True" if use_templates else "False",
-           "--num-model-seeds", str(model_seeds),
-           "--num-diffusion-samples", str(diffusion_samples),
-           "--runner-yaml", str(runner_path),
-           "--output-dir", str(out_dir)]
-    print("运行命令：" + " ".join(cmd))
-    env = dict(os.environ)
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True,
-                              timeout=timeout, env=env)
+        with ExitStack() as cleanup:
+            checkpoint = Path(ckpt_path)
+            first_part = checkpoint.with_name(f"{checkpoint.name}.part.0")
+            if not checkpoint.is_file() and first_part.is_file():
+                temp_dir = cleanup.enter_context(tempfile.TemporaryDirectory(prefix="openfold3-"))
+                checkpoint = Path(temp_dir) / checkpoint.name
+                assemble_checkpoint(Path(ckpt_path), checkpoint)
+            cmd = [openfold_cmd, "predict",
+                   "--query-json", str(query_path),
+                   "--inference-ckpt-path", str(checkpoint),
+                   "--use-msa-server", "True" if use_msa_server else "False",
+                   "--use-templates", "True" if use_templates else "False",
+                   "--num-model-seeds", str(model_seeds),
+                   "--num-diffusion-samples", str(diffusion_samples),
+                   "--runner-yaml", str(runner_path),
+                   "--output-dir", str(out_dir)]
+            print("运行命令：" + " ".join(cmd))
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     except FileNotFoundError as exc:
         raise RuntimeError(
             f"找不到 OpenFold3 可执行文件 '{openfold_cmd}'。请先安装："

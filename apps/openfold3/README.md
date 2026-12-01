@@ -5,7 +5,7 @@
 
 底层模型：OpenFold3 v0.5.0（Apache 2.0，代码与权重均可商用），
 检查点 OpenBind-0（`of3-ob-2025-06-30-174k.pt`，约 2.29 GB），
-构建时烤进镜像，运行时显式指定，不依赖默认检查点名。
+镜像预置检查点分片，任务启动时在临时目录拼接，并将路径传给 OpenFold3。
 
 ## 输入
 
@@ -42,11 +42,12 @@ python3 run_openfold3.py --protein-sequence-file examples/ubiquitin-1ubq/sequenc
 ## 镜像
 
 ```bash
-docker build -t zhuyan-xlab/openfold3:1.0 .
+docker build --platform linux/amd64 --build-arg APP_SOURCE_REF="$(git rev-parse HEAD)" \
+  -t zhuyan-xlab/openfold3:1.1 .
 ```
 
-Dockerfile 不含 COPY，可直接粘贴到玻尔镜像中心构建：
-见 `bohrium/Dockerfile.imagehub`（与本目录的 `Dockerfile` 内容相同）。
+在玻尔「自定义镜像」中构建时，将 `Dockerfile` 中的 `ARG APP_SOURCE_REF`
+设为已推送的完整提交号。见[玻尔部署步骤](bohrium-publish.md)。
 
 ## 文件
 
@@ -55,11 +56,10 @@ Dockerfile 不含 COPY，可直接粘贴到玻尔镜像中心构建：
 | `run_openfold3.py` | 命令行封装：生成输入、调用 `run_openfold predict`、汇总输出 |
 | `launching.py` | 玻尔离线任务 Launching 封装 |
 | `build.sh` | 镜像构建脚本（PyTorch、OpenFold3、OpenBabel、检查点、Launching SDK） |
-| `Dockerfile` | 自包含镜像定义（无 COPY，从公开仓库克隆封装脚本） |
+| `Dockerfile` | 按固定 Git 提交获取封装脚本的构建配置 |
 | `requirements-openfold3.txt` | `openfold3==0.5.0`（torch 另行安装，见 build.sh） |
 | `requirements-launching.txt` | Launching SDK |
 | `bohrium/app.json` | App 元数据（输入、输出、限制、引用） |
-| `bohrium/Dockerfile.imagehub` | 粘贴到镜像中心的 Dockerfile 全文 |
 | `bohrium-publish.md` | 发布步骤 |
 | `examples/` | 测试用例：泛素 1UBQ 与示例置信度数据 |
 | `VERIFICATION.md` | 校验说明 |
