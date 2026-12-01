@@ -1,0 +1,24 @@
+{
+  "app_id": "smiles-to-pdb",
+  "name": "smiles-to-pdb",
+  "version": "1.0.0",
+  "display_name_zh": "SMILES 转 PDB",
+  "display_name_en": "SMILES to PDB Converter",
+  "description_zh": "从 SMILES 生成小分子三维坐标，导出 PDB。支持批量输入、显式氢和几何优化。",
+  "description_en": "Generate small-molecule 3D coordinates from SMILES and export PDB with optional hydrogens and geometry optimization.",
+  "tags": [
+    "SMILES",
+    "PDB",
+    "Format conversion"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/bin/python3",
+    "image": "smiles-to-pdb:1.0"
+  },
+  "upstream": {
+    "repository": "https://github.com/rdkit/rdkit",
+    "version": "2025.9.6",
+    "license": "BSD-3-Clause"
+  }
+}

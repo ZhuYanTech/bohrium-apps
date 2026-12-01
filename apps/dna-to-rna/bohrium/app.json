@@ -1,0 +1,19 @@
+{
+  "app_id": "dna-to-rna",
+  "name": "dna-to-rna",
+  "version": "1.0.0",
+  "display_name_zh": "DNA 序列转 RNA 格式",
+  "display_name_en": "DNA to RNA Sequence Conversion",
+  "description_zh": "将现有 DNA 序列按原方向以 U 替换 T，按设置导出 RNA FASTA 和处理日志。",
+  "description_en": "Replace T with U in existing DNA sequences and export formatted RNA FASTA and a run log.",
+  "tags": [
+    "序列格式",
+    "DNA",
+    "RNA"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/bin/python3",
+    "image": "dna-to-rna:1.0"
+  }
+}

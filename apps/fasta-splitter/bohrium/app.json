@@ -1,0 +1,11 @@
+{
+  "app_id": "fasta-splitter",
+  "name": "fasta-splitter",
+  "version": "1.0.0",
+  "display_name_zh": "FASTA 文件拆分",
+  "display_name_en": "FASTA File Splitter",
+  "description_zh": "按记录数、指定份数或序列总长度拆分 FASTA，保留序列顺序和完整记录，支持自定义命名和摘要。",
+  "description_en": "Split FASTA by record count, requested file count or total sequence length while preserving sequence order and complete records.",
+  "tags": ["FASTA", "sequence processing", "file utilities"],
+  "docker": {"entrypoint": "/app/launching.py", "python_interpreter": "/usr/bin/python3", "image": "fasta-splitter:1.0"}
+}
