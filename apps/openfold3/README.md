@@ -46,7 +46,7 @@ docker build --platform linux/amd64 --build-arg APP_SOURCE_REF="$(git rev-parse 
   -t zhuyan-xlab/openfold3:1.1 .
 ```
 
-在玻尔「自定义镜像」中构建时，将 `Dockerfile` 中的 `ARG APP_SOURCE_REF`
+用玻尔官方命令行构建项目镜像时，将 `Dockerfile` 中的 `ARG APP_SOURCE_REF`
 设为已推送的完整提交号。见[玻尔部署步骤](bohrium-publish.md)。
 
 ## 文件

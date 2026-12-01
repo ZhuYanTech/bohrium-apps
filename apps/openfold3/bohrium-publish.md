@@ -4,11 +4,19 @@
 
 ## 1. 构建专属项目镜像
 
-打开[自定义镜像](https://www.bohrium.com/web-images/custom/create)，选择 XLab-Project，
-填写名称 `openfold3` 和标签 `1.1`。选择「基于 Dockerfile」，粘贴
-本目录的 `Dockerfile`，将 `ARG APP_SOURCE_REF` 设置为已推送的完整提交号后再提交。
+在应用目录中，通过玻尔官方命令行为 XLab-Project（4812217）构建 `openfold3:1.1`。
+网页对以数字结尾的名称存在校验限制，命令行支持该标签。
+
+```bash
+revision="$(git rev-parse HEAD)"
+sed "s/^ARG APP_SOURCE_REF$/ARG APP_SOURCE_REF=$revision/" Dockerfile > /tmp/openfold3.Dockerfile
+bohr image build --mode remote --dockerfile /tmp/openfold3.Dockerfile \
+  --name openfold3:1.1 --project-id 4812217 --wait --yes
+```
+
 PyTorch 组件分层安装。约 2.29 GB 的检查点分四层存储，运行时需要约 2.29 GB 的任务临时空间。
-构建日志应包含依赖、入口及检查点大小检查，最终在自定义镜像列表核对状态为「可用」。
+构建日志应包含依赖、入口及检查点大小检查，最终在[自定义镜像列表](https://www.bohrium.com/web-images/custom)
+核对状态为「可用」。
 
 镜像中心的构建无需本地 Docker；本地验证可用：
 
