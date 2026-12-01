@@ -1,0 +1,14 @@
+{
+  "name": "propka",
+  "version": "1.0.0",
+  "display_name_zh": "PROPKA 3 蛋白质 pKa 预测",
+  "display_name_en": "PROPKA 3 Protein pKa",
+  "description_zh": "根据三维结构用 PROPKA 3.5.1 预测可电离基团的 pKa，并生成折叠与电荷曲线报告。",
+  "description_en": "Predict ionizable-group pKa from a 3D structure and export PROPKA 3.5.1 folding and charge profiles.",
+  "tags": ["protein", "structure", "analysis"],
+  "entrypoint": "/app/launching.py",
+  "python_interpreter": "/usr/local/bin/python3",
+  "primary_output": "propka-results.csv",
+  "smoke_arguments": ["--structure", "examples/1UBQ.pdb"],
+  "input_schema": "schema.json"
+}

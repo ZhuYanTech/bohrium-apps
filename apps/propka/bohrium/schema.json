@@ -1,0 +1,264 @@
+{
+  "model_type": "single",
+  "documentation": "",
+  "description": "",
+  "schema_properties": {
+    "structure": {
+      "title": "结构文件",
+      "ftypes": [
+        "pdb",
+        "ent",
+        "cif",
+        "mmcif"
+      ],
+      "index": 1,
+      "__current": "field_structure",
+      "__parent": "Options",
+      "format": "input_file_path",
+      "scope": "io",
+      "type": "string"
+    },
+    "pdb_id": {
+      "title": "四位 PDB 编号",
+      "default": "",
+      "index": 2,
+      "__current": "field_pdb_id",
+      "__parent": "Options",
+      "type": "string"
+    },
+    "chains": {
+      "title": "限制到指定链",
+      "default": "",
+      "index": 3,
+      "__current": "field_chains",
+      "__parent": "Options",
+      "type": "string"
+    },
+    "titrate_only": {
+      "title": "只滴定指定残基",
+      "default": "",
+      "index": 4,
+      "__current": "field_titrate_only",
+      "__parent": "Options",
+      "type": "string"
+    },
+    "show_coupled": {
+      "title": "显示耦合残基",
+      "default": false,
+      "index": 5,
+      "__current": "field_show_coupled",
+      "__parent": "Options",
+      "type": "boolean"
+    },
+    "keep_protons": {
+      "title": "保留输入质子",
+      "default": false,
+      "index": 6,
+      "__current": "field_keep_protons",
+      "__parent": "Options",
+      "type": "boolean"
+    },
+    "ph": {
+      "title": "目标 pH",
+      "default": 7.0,
+      "minimum": 0,
+      "maximum": 14,
+      "index": 7,
+      "__current": "field_ph",
+      "__parent": "Options",
+      "type": "number"
+    },
+    "window_min": {
+      "title": "折叠曲线显示下限",
+      "default": 0.0,
+      "minimum": 0,
+      "maximum": 14,
+      "index": 8,
+      "__current": "field_window_min",
+      "__parent": "Options",
+      "type": "number"
+    },
+    "window_max": {
+      "title": "折叠曲线显示上限",
+      "default": 14.0,
+      "minimum": 0,
+      "maximum": 14,
+      "index": 9,
+      "__current": "field_window_max",
+      "__parent": "Options",
+      "type": "number"
+    },
+    "window_step": {
+      "title": "折叠曲线显示步长",
+      "default": 1.0,
+      "minimum": 0.01,
+      "maximum": 14,
+      "index": 10,
+      "__current": "field_window_step",
+      "__parent": "Options",
+      "type": "number"
+    },
+    "grid_min": {
+      "title": "稳定性计算下限",
+      "default": 0.0,
+      "minimum": 0,
+      "maximum": 14,
+      "index": 11,
+      "__current": "field_grid_min",
+      "__parent": "Options",
+      "type": "number"
+    },
+    "grid_max": {
+      "title": "稳定性计算上限",
+      "default": 14.0,
+      "minimum": 0,
+      "maximum": 14,
+      "index": 12,
+      "__current": "field_grid_max",
+      "__parent": "Options",
+      "type": "number"
+    },
+    "grid_step": {
+      "title": "稳定性计算步长",
+      "default": 0.1,
+      "minimum": 0.01,
+      "maximum": 14,
+      "index": 13,
+      "__current": "field_grid_step",
+      "__parent": "Options",
+      "type": "number"
+    },
+    "output_dir": {
+      "title": "输出目录",
+      "default": "./output",
+      "index": 14,
+      "__current": "field_output_dir",
+      "__parent": "Options",
+      "format": "output_directory",
+      "scope": "io",
+      "type": "string"
+    }
+  },
+  "schema_references": {},
+  "required_properties": [],
+  "__internal_meta__": {
+    "Options": {
+      "title": "Options",
+      "type": "object",
+      "properties": {
+        "structure": {
+          "title": "结构文件",
+          "ftypes": [
+            "pdb",
+            "ent",
+            "cif",
+            "mmcif"
+          ],
+          "index": 1,
+          "format": "input_file_path",
+          "scope": "io",
+          "type": "string"
+        },
+        "pdb_id": {
+          "title": "四位 PDB 编号",
+          "default": "",
+          "index": 2,
+          "type": "string"
+        },
+        "chains": {
+          "title": "限制到指定链",
+          "default": "",
+          "index": 3,
+          "type": "string"
+        },
+        "titrate_only": {
+          "title": "只滴定指定残基",
+          "default": "",
+          "index": 4,
+          "type": "string"
+        },
+        "show_coupled": {
+          "title": "显示耦合残基",
+          "default": false,
+          "index": 5,
+          "type": "boolean"
+        },
+        "keep_protons": {
+          "title": "保留输入质子",
+          "default": false,
+          "index": 6,
+          "type": "boolean"
+        },
+        "ph": {
+          "title": "目标 pH",
+          "default": 7.0,
+          "minimum": 0,
+          "maximum": 14,
+          "index": 7,
+          "type": "number"
+        },
+        "window_min": {
+          "title": "折叠曲线显示下限",
+          "default": 0.0,
+          "minimum": 0,
+          "maximum": 14,
+          "index": 8,
+          "type": "number"
+        },
+        "window_max": {
+          "title": "折叠曲线显示上限",
+          "default": 14.0,
+          "minimum": 0,
+          "maximum": 14,
+          "index": 9,
+          "type": "number"
+        },
+        "window_step": {
+          "title": "折叠曲线显示步长",
+          "default": 1.0,
+          "minimum": 0.01,
+          "maximum": 14,
+          "index": 10,
+          "type": "number"
+        },
+        "grid_min": {
+          "title": "稳定性计算下限",
+          "default": 0.0,
+          "minimum": 0,
+          "maximum": 14,
+          "index": 11,
+          "type": "number"
+        },
+        "grid_max": {
+          "title": "稳定性计算上限",
+          "default": 14.0,
+          "minimum": 0,
+          "maximum": 14,
+          "index": 12,
+          "type": "number"
+        },
+        "grid_step": {
+          "title": "稳定性计算步长",
+          "default": 0.1,
+          "minimum": 0.01,
+          "maximum": 14,
+          "index": 13,
+          "type": "number"
+        },
+        "output_dir": {
+          "title": "输出目录",
+          "default": "./output",
+          "index": 14,
+          "format": "output_directory",
+          "scope": "io",
+          "type": "string"
+        }
+      }
+    },
+    "BaseModel": {
+      "title": "BaseModel",
+      "type": "object",
+      "properties": {}
+    }
+  }
+}
