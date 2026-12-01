@@ -1,0 +1,19 @@
+{
+  "app_id": "dna-to-protein",
+  "name": "dna-to-protein",
+  "version": "1.0.0",
+  "display_name_zh": "DNA 序列翻译为蛋白质",
+  "display_name_en": "DNA to Protein Translation",
+  "description_zh": "按读框和遗传密码表翻译现有 DNA 序列，导出氨基酸 FASTA 和处理日志。",
+  "description_en": "Translate existing DNA sequences by reading frame and genetic code. Export amino-acid FASTA and a run log.",
+  "tags": [
+    "序列分析",
+    "DNA",
+    "蛋白质"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/bin/python3",
+    "image": "dna-to-protein:1.0"
+  }
+}

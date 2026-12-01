@@ -1,0 +1,19 @@
+{
+  "app_id": "protein-stability",
+  "name": "protein-stability",
+  "version": "1.0.0",
+  "display_name_zh": "蛋白质序列稳定性指标",
+  "display_name_en": "Protein Sequence Stability Metrics",
+  "description_zh": "从蛋白质序列计算不稳定指数、脂肪族指数、平均疏水性、芳香性和估算净电荷。",
+  "description_en": "Calculate instability, aliphatic index, mean hydropathy, aromaticity, and estimated net charge from sequence.",
+  "tags": [
+    "蛋白质",
+    "序列分析",
+    "理化性质"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/bin/python3",
+    "image": "protein-stability:1.0"
+  }
+}

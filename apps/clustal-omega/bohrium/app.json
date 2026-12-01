@@ -1,0 +1,16 @@
+{
+  "app_id": "clustal-omega",
+  "name": "clustal-omega",
+  "version": "1.0.0",
+  "display_name_zh": "Clustal Omega 多序列比对",
+  "display_name_en": "Clustal Omega Multiple Sequence Alignment",
+  "description_zh": "使用 Clustal Omega 比对蛋白质或核酸序列及已有比对，导出多种比对格式及可选引导树与距离矩阵。",
+  "description_en": "Align protein or nucleotide sequences and profiles with Clustal Omega. Export alignments, distances and guide trees.",
+  "tags": ["Clustal Omega", "Alignment", "Sequence analysis"],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/bin/python3",
+    "image": "clustal-omega:1.0"
+  },
+  "upstream": {"repository": "https://github.com/GSLBiotech/clustal-omega", "version": "1.2.4", "license": "GPL-2.0"}
+}
