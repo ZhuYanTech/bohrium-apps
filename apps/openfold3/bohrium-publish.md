@@ -1,6 +1,6 @@
 # OpenFold3 发布步骤
 
-预期 App 标识为 `openfold3`，类型为标准离线任务。项目镜像标签为 `1.1`。
+App 标识为 `openfold3-structure-prediction`，类型为标准离线任务。项目镜像标签为 `1.1`。
 
 ## 1. 构建专属项目镜像
 
@@ -36,7 +36,7 @@ docker build --platform linux/amd64 --build-arg APP_SOURCE_REF="$(git rev-parse 
 
 打开开发者中心，创建 App，填入 `bohrium/app.json` 里的元数据：
 
-- App ID：`openfold3`
+- App ID：`openfold3-structure-prediction`
 - App 名称：`OpenFold3 结构预测`
 - 类型：标准离线任务
 - 中英文描述：见 `app.json` 的 `description_zh` / `description_en`

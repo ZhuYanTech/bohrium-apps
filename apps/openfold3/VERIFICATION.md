@@ -1,23 +1,30 @@
-# 校验说明
+# OpenFold3 验收记录
 
-## 已校验（无 GPU、无 OpenFold3 安装）
+## 项目镜像
 
-- `examples/test_run.sh`：输入生成、参数映射、输出解析、Launching 入口
-- `launching.py -p`：返回入口 Schema，退出码 0
-- 示例：泛素 1UBQ（76 个残基）序列生成正确的 `query.json`
-- 解析示例置信度数据生成 `summary.csv` 与 `report_zh.md`
-- 输入校验：非法序列、非法 SMILES、口袋约束、种子/样本数越界均正确拒绝
+2026-12-01，XLab-Project 的 `openfold3:1.1` 完成构建和推送，镜像状态为「可用」。
+构建编号 `204449`，使用 Git 提交 [`63e7140`](https://github.com/ZhuYanTech/bohrium-apps/commit/63e714070730226b183f66dc0d01f19b38ea9e3e)。
+镜像摘要为 `sha256:f5da9acc7f6cb941adbacfe3478ecee506a44d08b68fb26daceddf9df4b18a4d`。
+[自定义镜像](https://www.bohrium.com/web-images/custom)
 
-## 未校验（需 GPU 与玻尔节点）
+构建日志确认 OpenFold3 0.5.0、PyTorch 2.10.0、CUDA 12.9、化学组分字典、
+四份检查点分片、Open Babel 和 Launching 入口均通过检查。
 
-- 真实预测端到端（需 24 GB 以上显存）
-- Docker 镜像构建（约 2.29 GB 检查点 + PyTorch + OpenFold3）
-- 玻尔节点能否访问 ColabFold 服务器、RCSB、PubChem
-- `setup_openfold` 在检查点已预置时是否跳过重复下载
-  （若重复下载，镜像内会出现第二份 `.pt` 文件，构建日志会列出）
+## 测试
 
-## 示例：泛素 1UBQ
+- 本地 `examples/test_run.sh` 通过 33 项。受本机依赖和联网条件限制，跳过了 SDF 转换和 RCSB 查询两项。
+- 玻尔零价 CPU 任务 `c1b2db0c8b44495fb56f9b7b3e820de5` 从上述镜像启动并以退出码 0 结束。
+  下载产物核对了 76 残基泛素输入、CIF 默认值、每种子 5 个扩散样本、18 个表单字段和镜像源提交。
+- `examples/ubiquitin-1ubq/canned/` 为预置置信度数据，用于验证结果解析。
+- GPU 预测和 ColabFold、RCSB、PubChem 的云端连通性待验收。
 
-- 序列：76 个残基，`examples/ubiquitin-1ubq/sequence.fasta`
-- 示例置信度数据：`examples/ubiquitin-1ubq/canned/`，为示例数据，
-  用于测试解析逻辑，**不是**本 App 的真实运行结果。
+## App 版本
+
+标准离线任务 `openfold3-structure-prediction` 的测试版 `1.0.0` 已绑定该项目镜像，
+版本状态为「待发布」，入口为 `/app/launching.py`，解释器为 `/usr/bin/python3`。
+[开发者版本页](https://www.bohrium.com/developer/detail/openfold3-structure-prediction?tab=versions)
+
+重新打开开发者页面并切换语言，确认中文、英文的介绍和帮助均可正常显示。
+回读的四份 Markdown 与仓库 `bohrium/docs/` 的文件逐份一致。
+[App 介绍](https://www.bohrium.com/developer/detail/openfold3-structure-prediction?tab=introduction)
+· [帮助文档](https://www.bohrium.com/developer/detail/openfold3-structure-prediction?tab=guide)

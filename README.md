@@ -37,7 +37,7 @@
 | 蛋白质脂肪族指数 | [1.1.0 待发布](https://www.bohrium.com/developer/detail/protein-aliphatic-index?tab=versions) | [`apps/aliphatic-index/`](apps/aliphatic-index/) |
 | PoseBusters 对接姿势质量检查 | [1.1.0 待发布](https://www.bohrium.com/developer/detail/posebusters-pose-validator?tab=versions) | [`apps/posebusters/`](apps/posebusters/) |
 | Boltz-2 共折叠与亲和力预测 | 未核实本项目的公开部署 | [`apps/boltz2/`](apps/boltz2/) |
-| OpenFold3 结构预测 | 未核实本项目的公开部署 | [`apps/openfold3/`](apps/openfold3/) |
+| OpenFold3 结构预测 | [1.0.0 待发布，镜像 1.1 可用](https://www.bohrium.com/developer/detail/openfold3-structure-prediction?tab=versions) | [`apps/openfold3/`](apps/openfold3/) |
 
 各应用的验证记录见各自目录下的 `VERIFICATION.md`：
 
@@ -123,7 +123,7 @@ Bohrium Marketplace listings, public pages, and published versions were verified
 | Protein Aliphatic Index | [1.1.0 Ready to publish](https://www.bohrium.com/developer/detail/protein-aliphatic-index?tab=versions) | [`apps/aliphatic-index/`](apps/aliphatic-index/) |
 | PoseBusters Docking Pose Validator | [1.1.0 Ready to publish](https://www.bohrium.com/developer/detail/posebusters-pose-validator?tab=versions) | [`apps/posebusters/`](apps/posebusters/) |
 | Boltz-2 Co-folding & Affinity | No verified public deployment for this project | [`apps/boltz2/`](apps/boltz2/) |
-| OpenFold3 Structure Prediction | No verified public deployment for this project | [`apps/openfold3/`](apps/openfold3/) |
+| OpenFold3 Structure Prediction | [1.0.0 pending publication, image 1.1 available](https://www.bohrium.com/developer/detail/openfold3-structure-prediction?tab=versions) | [`apps/openfold3/`](apps/openfold3/) |
 
 See the [app directories](apps/) for usage guides and available verification records.
 
