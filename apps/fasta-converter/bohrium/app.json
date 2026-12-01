@@ -1,0 +1,16 @@
+{
+  "app_id": "fasta-converter",
+  "name": "fasta-converter",
+  "version": "1.0.0",
+  "display_name_zh": "多格式转 FASTA",
+  "display_name_en": "Multi-format FASTA Converter",
+  "description_zh": "将 GenBank、FASTQ、比对文件、结构序列或表格转为 FASTA，统一处理命名、换行和字符。",
+  "description_en": "Convert GenBank, FASTQ, alignments, structure sequences and tables to FASTA with configurable naming, wrapping and validation.",
+  "tags": ["FASTA", "Sequence formats", "Biopython"],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/bin/python3",
+    "image": "fasta-converter:1.0"
+  },
+  "upstream": {"repository": "https://github.com/biopython/biopython", "version": "1.86", "license": "Biopython License Agreement; some files also BSD-3-Clause"}
+}

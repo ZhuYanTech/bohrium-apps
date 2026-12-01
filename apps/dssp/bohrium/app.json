@@ -1,0 +1,11 @@
+{
+  "app_id": "dssp",
+  "name": "dssp",
+  "version": "1.0.0",
+  "display_name_zh": "DSSP 蛋白质二级结构注释",
+  "display_name_en": "DSSP Protein Secondary Structure",
+  "description_zh": "根据蛋白质原子坐标标注螺旋、折叠、转角和其他二级结构，导出注释 mmCIF 及残基统计。",
+  "description_en": "Assign protein secondary structure from atomic coordinates and export annotated mmCIF, residue tables and optional legacy DSSP.",
+  "tags": ["DSSP", "secondary structure", "structure analysis"],
+  "docker": {"entrypoint": "/app/launching.py", "python_interpreter": "/usr/bin/python3", "image": "dssp:1.0"}
+}
