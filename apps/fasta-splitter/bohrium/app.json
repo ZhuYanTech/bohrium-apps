@@ -6,6 +6,24 @@
   "display_name_en": "FASTA File Splitter",
   "description_zh": "按记录数、指定份数或序列总长度拆分 FASTA，保留序列顺序和完整记录，支持自定义命名和摘要。",
   "description_en": "Split FASTA by record count, requested file count or total sequence length while preserving sequence order and complete records.",
-  "tags": ["FASTA", "sequence processing", "file utilities"],
-  "docker": {"entrypoint": "/app/launching.py", "python_interpreter": "/usr/bin/python3", "image": "fasta-splitter:1.0"}
+  "tags": [
+    "FASTA",
+    "sequence processing",
+    "file utilities"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/fasta-splitter:1.0",
+    "image_id": 204590,
+    "digest": "sha256:d4db036610ee293d5323e000018e993fe3cc1b5e58c6fe73d3fcf85707846a4f",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/fasta-splitter",
+    "version": "1.0.0"
+  }
 }

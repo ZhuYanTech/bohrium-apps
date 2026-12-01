@@ -13,7 +13,17 @@
   ],
   "docker": {
     "entrypoint": "/app/launching.py",
-    "python_interpreter": "/usr/bin/python3",
-    "image": "dna-to-rna:1.0"
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/dna-to-rna:1.0",
+    "image_id": 204589,
+    "digest": "sha256:4df4f3d207d2b328f736950364fea1dc7c0cf059fa9c5256a2e6cff1fb8a9848",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/dna-to-rna",
+    "version": "1.0.0"
   }
 }

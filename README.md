@@ -13,10 +13,16 @@
 
 ## 已上架应用
 
+[本批发布验收清单](RELEASE-2026-12-01.md)
+
 2026-12-01 核对了 App 广场、公开详情页及发布版本。每项链接到对应源码。
 
 | 玻尔 App | 已发布版本 | 源码目录 |
 | --- | --- | --- |
+| [Chou-Fasman 蛋白质二级结构预测](https://www.bohrium.com/apps/chou-fasman) | 1.0.0 | [apps/chou-fasman/](apps/chou-fasman/) |
+| [SDF 转 PDB](https://www.bohrium.com/apps/sdf-to-pdb) | 1.0.0 | [apps/sdf-to-pdb/](apps/sdf-to-pdb/) |
+| [DNA 序列转 RNA 格式](https://www.bohrium.com/apps/dna-to-rna) | 1.0.0 | [apps/dna-to-rna/](apps/dna-to-rna/) |
+| [FASTA 文件拆分](https://www.bohrium.com/apps/fasta-splitter) | 1.0.0 | [apps/fasta-splitter/](apps/fasta-splitter/) |
 | [Boltz-2 共折叠与亲和力预测](https://www.bohrium.com/apps/boltz2-cofolding-affinity) | 1.0.0 | [`apps/boltz2/`](apps/boltz2/) |
 | [蛋白质亲疏水性曲线](https://www.bohrium.com/apps/hydropathy-plot) | 1.0.0 | [`apps/hydropathy-plot/`](apps/hydropathy-plot/) |
 | [Lipinski 五规则](https://www.bohrium.com/apps/lipinskis-rule-of-5) | 1.0.0 | [`apps/lipinskis-rule-of-5/`](apps/lipinskis-rule-of-5/) |
@@ -54,9 +60,8 @@
    - `Dockerfile`：任务镜像（版本钉死）
    - `bohrium/bohrium-publish.md`：发布清单 + `bohr` 命令
    - `bohrium/app.json`：App 元数据（中英描述、输入/输出 schema）
-   - `examples/`：至少一个跑通的例子 + 验证脚本
 3. 别在应用之间共用会变的代码；共用的说明只写在仓库根 README 这里。
-4. 新应用先在本地验证通过，再推送专属项目镜像并绑定 App 版本。
+4. 构建并推送专属项目镜像，确认平台状态可用后绑定 App 版本。计算测试按发布要求安排。
 5. 上架后核对 App 广场中的标识、版本与 `bohrium/app.json`，更新本页中英文清单。
 
 ## 目录结构
@@ -99,10 +104,16 @@ Repository: https://github.com/ZhuYanTech/bohrium-apps
 
 ## Published apps
 
+[Current batch release checklist](RELEASE-2026-12-01.md)
+
 Bohrium Marketplace listings, public pages, and published versions were verified on 2026-12-01.
 
 | Bohrium app | Published version | Source directory |
 | --- | --- | --- |
+| [Chou-Fasman Secondary Structure](https://www.bohrium.com/apps/chou-fasman) | 1.0.0 | [apps/chou-fasman/](apps/chou-fasman/) |
+| [SDF to PDB Converter](https://www.bohrium.com/apps/sdf-to-pdb) | 1.0.0 | [apps/sdf-to-pdb/](apps/sdf-to-pdb/) |
+| [DNA to RNA Sequence Conversion](https://www.bohrium.com/apps/dna-to-rna) | 1.0.0 | [apps/dna-to-rna/](apps/dna-to-rna/) |
+| [FASTA File Splitter](https://www.bohrium.com/apps/fasta-splitter) | 1.0.0 | [apps/fasta-splitter/](apps/fasta-splitter/) |
 | [Boltz-2 Co-folding & Affinity](https://www.bohrium.com/apps/boltz2-cofolding-affinity) | 1.0.0 | [`apps/boltz2/`](apps/boltz2/) |
 | [Protein Hydropathy Plot](https://www.bohrium.com/apps/hydropathy-plot) | 1.0.0 | [`apps/hydropathy-plot/`](apps/hydropathy-plot/) |
 | [Lipinski Rule of Five](https://www.bohrium.com/apps/lipinskis-rule-of-5) | 1.0.0 | [`apps/lipinskis-rule-of-5/`](apps/lipinskis-rule-of-5/) |
@@ -135,9 +146,8 @@ See the [app directories](apps/) for usage guides and available verification rec
    - `Dockerfile` — the job image, with pinned versions
    - `bohrium/bohrium-publish.md` — publish checklist + `bohr` commands
    - `bohrium/app.json` — App metadata (zh/en description, input/output schema)
-   - `examples/` — at least one working example + a test script
 3. Don't share mutable code between apps; shared guidance lives only in this root README.
-4. Verify the app locally, push its dedicated project image, and bind it to the app version.
+4. Build and push a dedicated project image. Confirm it is available before binding it to the app version. Run scientific tests when the release calls for them.
 5. After publication, verify the Marketplace identifier and version against `bohrium/app.json` and update both catalogs above.
 
 ## License

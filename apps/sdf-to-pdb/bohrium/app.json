@@ -6,11 +6,29 @@
   "display_name_en": "SDF to PDB Converter",
   "description_zh": "将 SDF 或 MOL 转为 PDB，设置链、残基、连接记录和多分子布局。",
   "description_en": "Convert SDF or MOL to PDB with configurable chain IDs, residues, bond connectivity and multi-molecule layouts.",
-  "tags": ["SDF", "PDB", "Format conversion"],
+  "tags": [
+    "SDF",
+    "PDB",
+    "Format conversion"
+  ],
   "docker": {
     "entrypoint": "/app/launching.py",
-    "python_interpreter": "/usr/bin/python3",
-    "image": "sdf-to-pdb:1.0"
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/sdf-to-pdb:1.0",
+    "image_id": 204592,
+    "digest": "sha256:fd142b68136abe4ac2ad330e1ebca49bd122e7da5bec451fb411973aa849fba2",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
   },
-  "upstream": {"repository": "https://github.com/openbabel/openbabel", "version": "3.1.1", "license": "GPL-2.0"}
+  "upstream": {
+    "repository": "https://github.com/openbabel/openbabel",
+    "version": "3.1.1",
+    "license": "GPL-2.0"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/sdf-to-pdb",
+    "version": "1.0.0"
+  }
 }

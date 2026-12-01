@@ -6,6 +6,24 @@
   "display_name_en": "Chou-Fasman Secondary Structure",
   "description_zh": "依据氨基酸构象倾向预测蛋白质的螺旋、折叠片、转角和无规则卷曲，导出汇总及逐残基数据。",
   "description_en": "Predict helix, sheet, turn and coil assignments from amino-acid propensities and export sequence and residue tables.",
-  "tags": ["结构生物学", "二级结构", "蛋白质"],
-  "docker": {"entrypoint": "/app/launching.py", "python_interpreter": "/usr/bin/python3", "image": "chou-fasman:1.0"}
+  "tags": [
+    "结构生物学",
+    "二级结构",
+    "蛋白质"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/chou-fasman:1.0",
+    "image_id": 204591,
+    "digest": "sha256:c0ea7b1aa5f9a1805939ae5fdfc6744904fd0d4cf1bb8034dbe2ce733db7de81",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/chou-fasman",
+    "version": "1.0.0"
+  }
 }
