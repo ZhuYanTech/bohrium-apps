@@ -1,7 +1,6 @@
-# PoseBusters 对接姿势质量检查（玻尔离线任务 App）
-# 构建方式：把本文件全文粘贴到玻尔镜像中心（Image Hub）的 Dockerfile 输入框。
-# 注意：本文件不含 COPY——构建时从公开仓库克隆封装脚本。
-# 纯 CPU，不需要 GPU。镜像约 1.5 GB（主要是 RDKit）。
+# PoseBusters docking pose validation for Bohrium offline tasks.
+# This legacy Image Hub recipe fetches the wrapper from the public repository.
+# This CPU image includes RDKit and does not require a GPU.
 FROM python:3.13-slim
 
 LABEL org.opencontainers.image.title="PoseBusters 对接姿势质量检查（玻尔 App）"
@@ -13,18 +12,14 @@ ENV PYTHONUNBUFFERED=1 \
     LANG=C.UTF-8 \
     LC_ALL=C.UTF-8
 
-# 1) 系统依赖
-#    - libgomp1、libxrender1、libxext6：RDKit 运行时需要
-#    - 玻尔要求镜像装 SSH 相关组件（openssh-server / supervisor / net-tools），
-#      否则管理节点可能用不了；任务提交本身不受影响
-#    - git：下一步克隆封装脚本用
+# Install RDKit runtime libraries, Bohrium SSH components, and Git.
 RUN apt-get update -qq && apt-get install -y --no-install-recommends \
         libgomp1 libxrender1 libxext6 \
         openssh-server supervisor net-tools \
         curl git \
     && rm -rf /var/lib/apt/lists/*
 
-# 2) 从公开仓库取封装脚本
+# Fetch the wrapper and bundled examples from the public repository.
 RUN mkdir -p /app && \
     git clone --depth 1 https://github.com/ZhuYanTech/bohrium-apps /tmp/bohrium-apps && \
     cp /tmp/bohrium-apps/apps/posebusters/run_posebusters.py \
@@ -39,13 +34,13 @@ RUN mkdir -p /app && \
 
 WORKDIR /app
 
-# 3) PoseBusters 与 RDKit（版本钉死，与本地验证一致）
+# Install the pinned PoseBusters and RDKit dependencies.
 RUN pip install --no-cache-dir -r requirements-posebusters.txt
 
-# 4) DP-Launching 依赖（标准离线任务型 App 用）
+# Install the Launching SDK for offline tasks.
 RUN pip install --no-cache-dir -r requirements-launching.txt
 
-# 5) 构建期自检：命令可用、自带基准结构 28 项全过
+# Check the installed command and bundled reference structure.
 RUN python3 -c "import importlib.metadata as m; print('posebusters', m.version('posebusters')); print('rdkit', m.version('rdkit'))" && \
     which bust && \
     python3 /app/run_posebusters.py --help >/dev/null && echo "run_posebusters.py OK" && \
@@ -58,11 +53,10 @@ RUN python3 -c "import importlib.metadata as m; print('posebusters', m.version('
     echo "构建期自检通过：1IA1 晶体配体 28 项全过" && \
     rm -rf /tmp/selftest
 
-# 默认以非 root 运行
+# Run the app as an unprivileged user.
 RUN useradd -m -u 10001 pbuser && chown -R pbuser:pbuser /app
 USER pbuser
 
 ENTRYPOINT ["python3", "run_posebusters.py"]
-# 注意：ENTRYPOINT 是 CLI；玻尔标准离线任务的 EntryPoint 在建版本时
-# 另填镜像里的绝对路径 /app/launching.py（见 bohrium/bohrium-publish.md）。
+# Use /app/launching.py as the entry point when creating an app version.
 CMD ["--help"]

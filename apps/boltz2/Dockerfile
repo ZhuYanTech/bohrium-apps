@@ -1,5 +1,5 @@
-# 玻尔自定义镜像，可通过 bohr image build --mode remote 提交。
-# 将 APP_SOURCE_REF 设为已推送到 GitHub 的完整提交号。
+# Bohrium project image for the official remote builder.
+# Set APP_SOURCE_REF to a full Git commit that has been pushed.
 FROM registry.dp.tech/public/ubuntu:22.04
 
 ARG APP_SOURCE_REF
@@ -26,7 +26,7 @@ RUN test "${#APP_SOURCE_REF}" -eq 40 && \
     printf '%s\n' "${APP_SOURCE_REF}" > /app/source-revision && \
     chmod +x /app/launching.py && rm -rf /tmp/bohrium-apps
 
-# 每组 CUDA 依赖各用一层。版本取自 PyTorch 2.7.1+cu128 的 wheel 元数据。
+# Install one CUDA dependency group per layer using PyTorch wheel metadata.
 ENV TORCH_INDEX=https://download.pytorch.org/whl/cu128
 RUN python3 -m pip install --index-url "$TORCH_INDEX" nvidia-cudnn-cu12==9.7.1.26
 RUN python3 -m pip install --index-url "$TORCH_INDEX" nvidia-cublas-cu12==12.8.3.14 nvidia-cusolver-cu12==11.7.2.55
