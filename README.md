@@ -20,6 +20,7 @@
 | [蛋白质亲疏水性曲线](https://www.bohrium.com/apps/hydropathy-plot) | 1.0.0 | [`apps/hydropathy-plot/`](apps/hydropathy-plot/) |
 | [Lipinski 五规则](https://www.bohrium.com/apps/lipinskis-rule-of-5) | 1.0.0 | [`apps/lipinskis-rule-of-5/`](apps/lipinskis-rule-of-5/) |
 | [Open Babel 分子格式转换](https://www.bohrium.com/apps/open-babel) | 1.0.0 | [`apps/open-babel/`](apps/open-babel/) |
+| [OpenFold3 结构预测](https://www.bohrium.com/apps/openfold3-structure-prediction) | 1.0.0 | [`apps/openfold3/`](apps/openfold3/) |
 | [PDB 转 FASTA](https://www.bohrium.com/apps/pdb-to-fasta) | 1.0.0 | [`apps/pdb-to-fasta/`](apps/pdb-to-fasta/) |
 | [酶切肽段质量计算](https://www.bohrium.com/apps/peptide-mass) | 1.0.0 | [`apps/peptide-mass/`](apps/peptide-mass/) |
 | [PLIP 结合模式解析](https://www.bohrium.com/apps/plip) | 1.0.1 | [`apps/plip/`](apps/plip/) |
@@ -36,8 +37,7 @@
 | --- | --- | --- |
 | 蛋白质脂肪族指数 | [1.1.0 待发布](https://www.bohrium.com/developer/detail/protein-aliphatic-index?tab=versions) | [`apps/aliphatic-index/`](apps/aliphatic-index/) |
 | PoseBusters 对接姿势质量检查 | [1.1.0 待发布](https://www.bohrium.com/developer/detail/posebusters-pose-validator?tab=versions) | [`apps/posebusters/`](apps/posebusters/) |
-| Boltz-2 共折叠与亲和力预测 | 未核实本项目的公开部署 | [`apps/boltz2/`](apps/boltz2/) |
-| OpenFold3 结构预测 | [1.0.0 待发布，镜像 1.1 可用](https://www.bohrium.com/developer/detail/openfold3-structure-prediction?tab=versions) | [`apps/openfold3/`](apps/openfold3/) |
+| Boltz-2 共折叠与亲和力预测 | [项目镜像 1.0 构建中](apps/boltz2/VERIFICATION.md#玻尔项目镜像) | [`apps/boltz2/`](apps/boltz2/) |
 
 各应用的验证记录见各自目录下的 `VERIFICATION.md`：
 
@@ -106,6 +106,7 @@ Bohrium Marketplace listings, public pages, and published versions were verified
 | [Protein Hydropathy Plot](https://www.bohrium.com/apps/hydropathy-plot) | 1.0.0 | [`apps/hydropathy-plot/`](apps/hydropathy-plot/) |
 | [Lipinski Rule of Five](https://www.bohrium.com/apps/lipinskis-rule-of-5) | 1.0.0 | [`apps/lipinskis-rule-of-5/`](apps/lipinskis-rule-of-5/) |
 | [Open Babel Molecular Converter](https://www.bohrium.com/apps/open-babel) | 1.0.0 | [`apps/open-babel/`](apps/open-babel/) |
+| [OpenFold3 Structure Prediction](https://www.bohrium.com/apps/openfold3-structure-prediction) | 1.0.0 | [`apps/openfold3/`](apps/openfold3/) |
 | [PDB to FASTA Converter](https://www.bohrium.com/apps/pdb-to-fasta) | 1.0.0 | [`apps/pdb-to-fasta/`](apps/pdb-to-fasta/) |
 | [Peptide Digest Mass Calculator](https://www.bohrium.com/apps/peptide-mass) | 1.0.0 | [`apps/peptide-mass/`](apps/peptide-mass/) |
 | [PLIP Protein-Ligand Interaction Profiler](https://www.bohrium.com/apps/plip) | 1.0.1 | [`apps/plip/`](apps/plip/) |
@@ -122,8 +123,7 @@ Bohrium Marketplace listings, public pages, and published versions were verified
 | --- | --- | --- |
 | Protein Aliphatic Index | [1.1.0 Ready to publish](https://www.bohrium.com/developer/detail/protein-aliphatic-index?tab=versions) | [`apps/aliphatic-index/`](apps/aliphatic-index/) |
 | PoseBusters Docking Pose Validator | [1.1.0 Ready to publish](https://www.bohrium.com/developer/detail/posebusters-pose-validator?tab=versions) | [`apps/posebusters/`](apps/posebusters/) |
-| Boltz-2 Co-folding & Affinity | No verified public deployment for this project | [`apps/boltz2/`](apps/boltz2/) |
-| OpenFold3 Structure Prediction | [1.0.0 pending publication, image 1.1 available](https://www.bohrium.com/developer/detail/openfold3-structure-prediction?tab=versions) | [`apps/openfold3/`](apps/openfold3/) |
+| Boltz-2 Co-folding & Affinity | [Project image 1.0 building](apps/boltz2/VERIFICATION.md#玻尔项目镜像) | [`apps/boltz2/`](apps/boltz2/) |
 
 See the [app directories](apps/) for usage guides and available verification records.
 

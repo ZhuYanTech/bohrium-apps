@@ -30,11 +30,8 @@ confidence_score 0.9131，pLDDT 0.8963，ipTM 0.9802；MSA 由 ColabFold
 服务器自动生成；峰值显存约 9.9 GB。索托拉西布是共价抑制剂，
 SMILES 输入按非共价处理，亲和力数值仅作流程演示。
 
-## 未验证（需玻尔环境）
+## 玻尔项目镜像
 
-- Docker 镜像构建：`docker build` 未跑过（镜像约 7 GB，含 6.2 GB 权重）。
-- 权重烤进镜像的步骤：Hugging Face 下载与缓存目录布局，需在首次构建时核对。
-- 玻尔节点能否访问公开 ColabFold MSA 服务器（api.colabfold.com）：
-  Colab 上可达；玻尔节点尚未验证，若不能，默认自动生成 MSA 不可用，
-  需改传 `.a3m`。
-- 玻尔发布与上架后验收。
+2026-12-01，部署到 XLab-Project 的 `boltz2:1.0` 记录为构建中，编号 `204458`。
+构建使用 Git 提交 `c0e779a`。依赖检查已通过，正在下载模型文件分片。
+项目镜像和 App 上架进度以平台回读为准。[自定义镜像](https://www.bohrium.com/web-images/custom)
