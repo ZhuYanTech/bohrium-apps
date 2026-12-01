@@ -2,7 +2,7 @@
 
 [English below](#english)
 
-ZhuYanTech 在深势科技玻尔（Bohrium）平台上发布的所有开源应用，都放在这一个仓库里。
+本仓库收录 ZhuYanTech 的玻尔（Bohrium）应用源码。每个应用的发布状态见下表。
 **不再按应用各建一个库**：新应用就是 `apps/` 下的一个新目录。
 
 > 原则（不变）：玻尔有自己的计算引擎。我们只做应用、发布镜像；
@@ -11,20 +11,33 @@ ZhuYanTech 在深势科技玻尔（Bohrium）平台上发布的所有开源应�
 
 仓库：https://github.com/ZhuYanTech/bohrium-apps
 
-## 应用一览
+## 已上架应用
 
-| 应用 | 说明 | 算力 | 目录 |
-| --- | --- | --- | --- |
-| **PLIP 蛋白-配体相互作用分析** | 上传蛋白-配体复合物 PDB（或填 PDB ID），输出相互作用清单（CSV）+ 中文报告。单结构通常 5 分钟内完成。 | CPU | [`apps/plip/`](apps/plip/) |
-| **PoseBusters 对接姿势质量检查** | 对接或 AI 预测出的配体姿势到底站不站得住：化学有效性、分子内几何、与口袋的相容性、与晶体结构的 RMSD，共 28 项检查，输出汇总表 + 中文报告。通常 1 分钟内完成。 | CPU | [`apps/posebusters/`](apps/posebusters/) |
-| **Boltz-2 共折叠与亲和力预测** | 输入蛋白序列 + 配体 SMILES，一次给出复合物结构和结合亲和力（结合概率、预测 log10(IC50)）。 | GPU | [`apps/boltz2/`](apps/boltz2/) |
-| **OpenFold3 结构预测** | 输入蛋白序列（可加配体、DNA、RNA），预测复合物三维结构，输出 CIF/PDB + 置信度 + 中文报告。 | GPU | [`apps/openfold3/`](apps/openfold3/) |
-| **蛋白质脂肪族指数** | 批量读取 FASTA，计算 Ikai 脂肪族指数并导出 CSV。 | CPU | [`apps/aliphatic-index/`](apps/aliphatic-index/) |
+2026-12-01 核对了 App 广场、公开详情页及发布版本。每项链接到对应源码。
 
-典型串法：`boltz2` / `openfold3` 出结构 → `posebusters` 把关姿势质量 →
-`plip` 分析通过筛选的姿势的相互作用。中间这一步能挡掉大量无效的后续计算。
+| 玻尔 App | 已发布版本 | 源码目录 |
+| --- | --- | --- |
+| [蛋白质亲疏水性曲线](https://www.bohrium.com/apps/hydropathy-plot) | 1.0.0 | [`apps/hydropathy-plot/`](apps/hydropathy-plot/) |
+| [Lipinski 五规则](https://www.bohrium.com/apps/lipinskis-rule-of-5) | 1.0.0 | [`apps/lipinskis-rule-of-5/`](apps/lipinskis-rule-of-5/) |
+| [Open Babel 分子格式转换](https://www.bohrium.com/apps/open-babel) | 1.0.0 | [`apps/open-babel/`](apps/open-babel/) |
+| [PDB 转 FASTA](https://www.bohrium.com/apps/pdb-to-fasta) | 1.0.0 | [`apps/pdb-to-fasta/`](apps/pdb-to-fasta/) |
+| [酶切肽段质量计算](https://www.bohrium.com/apps/peptide-mass) | 1.0.0 | [`apps/peptide-mass/`](apps/peptide-mass/) |
+| [PLIP 结合模式解析](https://www.bohrium.com/apps/plip) | 1.0.1 | [`apps/plip/`](apps/plip/) |
+| [PROPKA 3 蛋白质 pKa 预测](https://www.bohrium.com/apps/propka) | 1.0.0 | [`apps/propka/`](apps/propka/) |
+| [蛋白质拉氏图](https://www.bohrium.com/apps/ramachandran-plot) | 1.0.0 | [`apps/ramachandran-plot/`](apps/ramachandran-plot/) |
+| [蛋白结构 RMSD 计算](https://www.bohrium.com/apps/rmsd-calculator) | 1.0.0 | [`apps/rmsd-calculator/`](apps/rmsd-calculator/) |
+| [溶剂可及表面积计算](https://www.bohrium.com/apps/sasa-calculator) | 1.0.0 | [`apps/sasa-calculator/`](apps/sasa-calculator/) |
+| [氨基酸三字母转单字母](https://www.bohrium.com/apps/three-to-one) | 1.0.0 | [`apps/three-to-one/`](apps/three-to-one/) |
+| [文本转 FASTA](https://www.bohrium.com/apps/txt-to-fasta) | 1.0.0 | [`apps/txt-to-fasta/`](apps/txt-to-fasta/) |
 
-其他应用及其使用手册见[应用目录](apps/)。
+## 未上架项目
+
+| 项目 | 玻尔状态 | 源码目录 |
+| --- | --- | --- |
+| 蛋白质脂肪族指数 | [1.1.0 待发布](https://www.bohrium.com/developer/detail/protein-aliphatic-index?tab=versions) | [`apps/aliphatic-index/`](apps/aliphatic-index/) |
+| PoseBusters 对接姿势质量检查 | [1.1.0 待发布](https://www.bohrium.com/developer/detail/posebusters-pose-validator?tab=versions) | [`apps/posebusters/`](apps/posebusters/) |
+| Boltz-2 共折叠与亲和力预测 | 未核实本项目的公开部署 | [`apps/boltz2/`](apps/boltz2/) |
+| OpenFold3 结构预测 | 未核实本项目的公开部署 | [`apps/openfold3/`](apps/openfold3/) |
 
 各应用的验证记录见各自目录下的 `VERIFICATION.md`：
 
@@ -43,7 +56,8 @@ ZhuYanTech 在深势科技玻尔（Bohrium）平台上发布的所有开源应�
    - `bohrium/app.json`：App 元数据（中英描述、输入/输出 schema）
    - `examples/`：至少一个跑通的例子 + 验证脚本
 3. 别在应用之间共用会变的代码；共用的说明只写在仓库根 README 这里。
-4. 新应用先在本地验证通过，再推镜像、上架。
+4. 新应用先在本地验证通过，再推送专属项目镜像并绑定 App 版本。
+5. 上架后核对 App 广场中的标识、版本与 `bohrium/app.json`，更新本页中英文清单。
 
 ## 目录结构
 
@@ -58,7 +72,7 @@ ZhuYanTech 在深势科技玻尔（Bohrium）平台上发布的所有开源应�
 │   │   ├── run_posebusters.py   计算入口（CLI）
 │   │   ├── launching.py         玻尔离线任务入口
 │   │   ├── examples/            一键验证脚本 + 已验证产物
-│   │   └── bohrium/             Dockerfile.imagehub + app.json + 发布清单
+│   │   └── bohrium/             app.json + 双语手册和部署说明
 │   ├── boltz2/        Boltz-2 共折叠与亲和力预测（GPU）
 │   └── openfold3/     OpenFold3 结构预测（GPU）
 └── (未来：apps/<下一个应用>/)
@@ -74,7 +88,7 @@ ZhuYanTech 在深势科技玻尔（Bohrium）平台上发布的所有开源应�
 <a id="english"></a>
 ## English
 
-All open-source apps ZhuYanTech publishes on the Deep Potential Bohrium platform live in this single repository.
+This repository contains the source for ZhuYanTech's Bohrium apps. The catalog records each app's publication status.
 **No separate repo per app**: a new app is a new folder under `apps/`.
 
 > Standing rule: Bohrium has its own compute engine. We only build and publish apps;
@@ -83,20 +97,35 @@ All open-source apps ZhuYanTech publishes on the Deep Potential Bohrium platform
 
 Repository: https://github.com/ZhuYanTech/bohrium-apps
 
-## Apps
+## Published apps
 
-| App | Description | Compute | Directory |
-| --- | --- | --- | --- |
-| **PLIP protein-ligand interaction profiler** | Upload a protein-ligand complex PDB (or enter a PDB ID) and get an interaction list (CSV) + a Chinese report. | CPU | [`apps/plip/`](apps/plip/) |
-| **PoseBusters docking pose validator** | Check whether docked or AI-generated ligand poses are chemically and physically valid: up to 28 checks covering chemical validity, intramolecular geometry, pocket compatibility and RMSD to a crystal pose. | CPU | [`apps/posebusters/`](apps/posebusters/) |
-| **Boltz-2 co-folding and affinity** | Protein sequence + ligand SMILES in, complex structure and binding affinity out. | GPU | [`apps/boltz2/`](apps/boltz2/) |
-| **OpenFold3 structure prediction** | Protein sequence (optionally with ligands, DNA, RNA) in, complex structure + confidence + Chinese report out. | GPU | [`apps/openfold3/`](apps/openfold3/) |
-| **Protein Aliphatic Index** | Calculate the Ikai index for protein sequences in a FASTA file and export CSV. | CPU | [`apps/aliphatic-index/`](apps/aliphatic-index/) |
+Bohrium Marketplace listings, public pages, and published versions were verified on 2026-12-01.
 
-Typical chain: `boltz2` / `openfold3` produce structures, `posebusters` filters out
-implausible poses, `plip` profiles the interactions of what survives.
+| Bohrium app | Published version | Source directory |
+| --- | --- | --- |
+| [Protein Hydropathy Plot](https://www.bohrium.com/apps/hydropathy-plot) | 1.0.0 | [`apps/hydropathy-plot/`](apps/hydropathy-plot/) |
+| [Lipinski Rule of Five](https://www.bohrium.com/apps/lipinskis-rule-of-5) | 1.0.0 | [`apps/lipinskis-rule-of-5/`](apps/lipinskis-rule-of-5/) |
+| [Open Babel Molecular Converter](https://www.bohrium.com/apps/open-babel) | 1.0.0 | [`apps/open-babel/`](apps/open-babel/) |
+| [PDB to FASTA Converter](https://www.bohrium.com/apps/pdb-to-fasta) | 1.0.0 | [`apps/pdb-to-fasta/`](apps/pdb-to-fasta/) |
+| [Peptide Digest Mass Calculator](https://www.bohrium.com/apps/peptide-mass) | 1.0.0 | [`apps/peptide-mass/`](apps/peptide-mass/) |
+| [PLIP Protein-Ligand Interaction Profiler](https://www.bohrium.com/apps/plip) | 1.0.1 | [`apps/plip/`](apps/plip/) |
+| [PROPKA 3 Protein pKa](https://www.bohrium.com/apps/propka) | 1.0.0 | [`apps/propka/`](apps/propka/) |
+| [Ramachandran Plot](https://www.bohrium.com/apps/ramachandran-plot) | 1.0.0 | [`apps/ramachandran-plot/`](apps/ramachandran-plot/) |
+| [Protein Structure RMSD Calculator](https://www.bohrium.com/apps/rmsd-calculator) | 1.0.0 | [`apps/rmsd-calculator/`](apps/rmsd-calculator/) |
+| [Solvent Accessible Surface Area](https://www.bohrium.com/apps/sasa-calculator) | 1.0.0 | [`apps/sasa-calculator/`](apps/sasa-calculator/) |
+| [Three-to-One Amino Acid Converter](https://www.bohrium.com/apps/three-to-one) | 1.0.0 | [`apps/three-to-one/`](apps/three-to-one/) |
+| [Text to FASTA Converter](https://www.bohrium.com/apps/txt-to-fasta) | 1.0.0 | [`apps/txt-to-fasta/`](apps/txt-to-fasta/) |
 
-See the [app directories](apps/) for additional apps, their user guides, and available verification records.
+## Unlisted projects
+
+| Project | Bohrium status | Source directory |
+| --- | --- | --- |
+| Protein Aliphatic Index | [1.1.0 Ready to publish](https://www.bohrium.com/developer/detail/protein-aliphatic-index?tab=versions) | [`apps/aliphatic-index/`](apps/aliphatic-index/) |
+| PoseBusters Docking Pose Validator | [1.1.0 Ready to publish](https://www.bohrium.com/developer/detail/posebusters-pose-validator?tab=versions) | [`apps/posebusters/`](apps/posebusters/) |
+| Boltz-2 Co-folding & Affinity | No verified public deployment for this project | [`apps/boltz2/`](apps/boltz2/) |
+| OpenFold3 Structure Prediction | No verified public deployment for this project | [`apps/openfold3/`](apps/openfold3/) |
+
+See the [app directories](apps/) for usage guides and available verification records.
 
 ## Adding a new app
 
@@ -108,7 +137,8 @@ See the [app directories](apps/) for additional apps, their user guides, and ava
    - `bohrium/app.json` — App metadata (zh/en description, input/output schema)
    - `examples/` — at least one working example + a test script
 3. Don't share mutable code between apps; shared guidance lives only in this root README.
-4. Verify a new app locally before pushing an image and publishing.
+4. Verify the app locally, push its dedicated project image, and bind it to the app version.
+5. After publication, verify the Marketplace identifier and version against `bohrium/app.json` and update both catalogs above.
 
 ## License
 

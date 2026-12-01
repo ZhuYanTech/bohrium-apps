@@ -1,6 +1,6 @@
 # 玻尔部署
 
-兼容性更新版使用独立镜像和 App 版本 `1.1.0`。下方 `1.0.0` 记录供复现旧版。
+当前 App 版本 `1.1.0` 已绑定专属项目镜像，状态为「待发布」。下方 `1.0.0` 记录供复现旧版。
 
 部署目标为 XLab-Project 下的 Linux x86-64 容器和标准离线任务。应用标识为 `protein-aliphatic-index`，元数据见 [app.json](app.json)。
 
@@ -26,11 +26,10 @@ bohr image push protein-aliphatic-index:1.0.0 \
 
 ## 配置应用版本
 
-1. 在[开发者镜像仓库](https://www.bohrium.com/developer/image-hub)创建或打开同名仓库，选择「版本管理 → 新建版本 → 选择 Bohrium 镜像」，绑定已推送的 `1.0.0`。系统架构选择 `linux/amd64`。
-2. 在[开发者中心](https://www.bohrium.com/developer)创建标准离线任务，进入「版本管理 → 新建版本」。选择同一个玻尔镜像，入口为 `/app/launching.py`，解释器为 `/usr/local/bin/python3`，推荐机型为 `c2_m2_cpu`。
-3. 以 [example.fasta](../examples/example.fasta) 验证应用，CSV 应包含 `alanine=100`、`leucine=390`、`mixed=292.5`、`no-aliphatic=0`。用版本的实际运行结果核对输出文件及数值。
+1. 在[开发者版本页](https://www.bohrium.com/developer/detail/protein-aliphatic-index?tab=versions)查看或创建标准离线任务版本，直接选择目标项目的专属镜像。当前 `1.1.0` 使用 `zhuyan-xlab/protein-aliphatic-index:1.1.0`，入口为 `/app/launching.py`，解释器为 `/usr/local/bin/python3`。
+2. 以 [example.fasta](../examples/example.fasta) 验证应用，CSV 应包含 `alanine=100`、`leucine=390`、`mixed=292.5`、`no-aliphatic=0`。用版本的实际运行结果核对输出文件及数值。
 
-## 本次验证记录
+## 1.0.0 历史验证记录
 
 - 镜像记录 `193577`，标签 `1.0.0`，推送回执状态 `1`，摘要 `sha256:56ff6f9779fe015d7667f18f1a31c11a4d71e391b220b1c865e3fa8ac9762197`。
 - App 版本 `1.0.0` 状态「待发布」。测试页已显示 FASTA 上传项，提交时平台返回「账户余额不足，请充值」。
