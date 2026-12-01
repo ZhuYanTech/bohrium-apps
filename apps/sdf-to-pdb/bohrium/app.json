@@ -1,0 +1,16 @@
+{
+  "app_id": "sdf-to-pdb",
+  "name": "sdf-to-pdb",
+  "version": "1.0.0",
+  "display_name_zh": "SDF 转 PDB",
+  "display_name_en": "SDF to PDB Converter",
+  "description_zh": "将 SDF 或 MOL 转为 PDB，设置链、残基、连接记录和多分子布局。",
+  "description_en": "Convert SDF or MOL to PDB with configurable chain IDs, residues, bond connectivity and multi-molecule layouts.",
+  "tags": ["SDF", "PDB", "Format conversion"],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/bin/python3",
+    "image": "sdf-to-pdb:1.0"
+  },
+  "upstream": {"repository": "https://github.com/openbabel/openbabel", "version": "3.1.1", "license": "GPL-2.0"}
+}

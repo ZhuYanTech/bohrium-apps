@@ -1,0 +1,11 @@
+{
+  "app_id": "chou-fasman",
+  "name": "chou-fasman",
+  "version": "1.0.0",
+  "display_name_zh": "Chou-Fasman 蛋白质二级结构预测",
+  "display_name_en": "Chou-Fasman Secondary Structure",
+  "description_zh": "依据氨基酸构象倾向预测蛋白质的螺旋、折叠片、转角和无规则卷曲，导出汇总及逐残基数据。",
+  "description_en": "Predict helix, sheet, turn and coil assignments from amino-acid propensities and export sequence and residue tables.",
+  "tags": ["结构生物学", "二级结构", "蛋白质"],
+  "docker": {"entrypoint": "/app/launching.py", "python_interpreter": "/usr/bin/python3", "image": "chou-fasman:1.0"}
+}
