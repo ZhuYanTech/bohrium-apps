@@ -1,0 +1,19 @@
+{
+  "app_id": "md-trajectory-analysis",
+  "name": "md-trajectory-analysis",
+  "version": "1.0.0",
+  "display_name_zh": "分子动力学轨迹分析",
+  "display_name_en": "Molecular Dynamics Trajectory Analysis",
+  "description_zh": "分析现有分子动力学轨迹，按原子选择和取帧间隔输出均方根偏差、均方根波动和回转半径。",
+  "description_en": "Summarize an existing molecular dynamics trajectory with RMSD, RMSF and radius of gyration for a selected atom group.",
+  "tags": [
+    "molecular dynamics",
+    "MDAnalysis",
+    "trajectory analysis"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/bin/python3",
+    "image": "md-trajectory-analysis:1.0"
+  }
+}

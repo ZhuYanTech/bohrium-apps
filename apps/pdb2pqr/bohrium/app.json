@@ -1,0 +1,19 @@
+{
+  "app_id": "pdb2pqr",
+  "name": "pdb2pqr",
+  "version": "1.0.0",
+  "display_name_zh": "PDB2PQR 静电参数化",
+  "display_name_en": "PDB2PQR Electrostatics Preparation",
+  "description_zh": "将 PDB 或 mmCIF 转换为带有原子部分电荷和半径的 PQR 文件，支持六种力场以及可选的 PROPKA 质子化状态估算。",
+  "description_en": "Convert PDB or mmCIF to PQR with partial charges and radii using six force fields and optional PROPKA protonation.",
+  "tags": [
+    "PDB2PQR",
+    "electrostatics",
+    "structure preparation"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/bin/python3",
+    "image": "pdb2pqr:1.0"
+  }
+}
