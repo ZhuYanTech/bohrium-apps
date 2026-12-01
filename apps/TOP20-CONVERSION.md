@@ -39,7 +39,7 @@
 | 应用版本 | [1.0.0 已发布](https://www.bohrium.com/developer/detail/propka?tab=versions)，绑定同一专属项目镜像、`/app/launching.py` 和 `/usr/local/bin/python3` |
 | 网页表单 | [测试版 502473](https://www.bohrium.com/apps/propka/job?type=app&deploymentId=502473&mode=debug)，13 个可见字段、上传扩展名和默认值已核对 |
 | 云端计算 | 文件样例任务 `6c1e872eb9ad49c89209de938164f94c`，PDB 编号任务 `a4706c436ca24b39b51a70b6bcca964a`。两项退出码 0，提交时 c1_m2_cpu 单价为 0.00 元/小时 |
-| 双语内容 | 镜像和 App 的简述、三个标签及八份 Markdown 已保存并回读。开发者文档来源为开源 [jensengroup/propka](https://github.com/jensengroup/propka) |
+| 双语内容 | 镜像和 App 的中英文手册按原说明逐节同步，使用手册省略来源章节。玻尔操作差异记录在介绍页。开源项目链接置于介绍页 |
 | 公开上架 | [App 详情](https://www.bohrium.com/apps/propka)可访问，App 广场检索返回同一应用标识 `propka` |
 
 ### 输入与计算对齐
