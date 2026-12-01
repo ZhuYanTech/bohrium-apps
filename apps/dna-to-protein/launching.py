@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 from typing import Literal, Optional
 
@@ -36,4 +37,4 @@ def main(options: Options) -> int:
 
 
 if __name__ == "__main__":
-    to_runner(Options, main, version="1.0.0", exception_handler=default_minimal_exception_handler)()
+    to_runner(Options, main, version="1.0.0", exception_handler=default_minimal_exception_handler)(sys.argv[1:])
