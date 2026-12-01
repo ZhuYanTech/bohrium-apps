@@ -17,6 +17,7 @@
 
 | 玻尔 App | 已发布版本 | 源码目录 |
 | --- | --- | --- |
+| [Boltz-2 共折叠与亲和力预测](https://www.bohrium.com/apps/boltz2-cofolding-affinity) | 1.0.0 | [`apps/boltz2/`](apps/boltz2/) |
 | [蛋白质亲疏水性曲线](https://www.bohrium.com/apps/hydropathy-plot) | 1.0.0 | [`apps/hydropathy-plot/`](apps/hydropathy-plot/) |
 | [Lipinski 五规则](https://www.bohrium.com/apps/lipinskis-rule-of-5) | 1.0.0 | [`apps/lipinskis-rule-of-5/`](apps/lipinskis-rule-of-5/) |
 | [Open Babel 分子格式转换](https://www.bohrium.com/apps/open-babel) | 1.0.0 | [`apps/open-babel/`](apps/open-babel/) |
@@ -37,7 +38,6 @@
 | --- | --- | --- |
 | 蛋白质脂肪族指数 | [1.1.0 待发布](https://www.bohrium.com/developer/detail/protein-aliphatic-index?tab=versions) | [`apps/aliphatic-index/`](apps/aliphatic-index/) |
 | PoseBusters 对接姿势质量检查 | [1.1.0 待发布](https://www.bohrium.com/developer/detail/posebusters-pose-validator?tab=versions) | [`apps/posebusters/`](apps/posebusters/) |
-| Boltz-2 共折叠与亲和力预测 | [项目镜像 1.0 构建中](apps/boltz2/VERIFICATION.md#玻尔项目镜像) | [`apps/boltz2/`](apps/boltz2/) |
 
 各应用的验证记录见各自目录下的 `VERIFICATION.md`：
 
@@ -103,6 +103,7 @@ Bohrium Marketplace listings, public pages, and published versions were verified
 
 | Bohrium app | Published version | Source directory |
 | --- | --- | --- |
+| [Boltz-2 Co-folding & Affinity](https://www.bohrium.com/apps/boltz2-cofolding-affinity) | 1.0.0 | [`apps/boltz2/`](apps/boltz2/) |
 | [Protein Hydropathy Plot](https://www.bohrium.com/apps/hydropathy-plot) | 1.0.0 | [`apps/hydropathy-plot/`](apps/hydropathy-plot/) |
 | [Lipinski Rule of Five](https://www.bohrium.com/apps/lipinskis-rule-of-5) | 1.0.0 | [`apps/lipinskis-rule-of-5/`](apps/lipinskis-rule-of-5/) |
 | [Open Babel Molecular Converter](https://www.bohrium.com/apps/open-babel) | 1.0.0 | [`apps/open-babel/`](apps/open-babel/) |
@@ -123,7 +124,6 @@ Bohrium Marketplace listings, public pages, and published versions were verified
 | --- | --- | --- |
 | Protein Aliphatic Index | [1.1.0 Ready to publish](https://www.bohrium.com/developer/detail/protein-aliphatic-index?tab=versions) | [`apps/aliphatic-index/`](apps/aliphatic-index/) |
 | PoseBusters Docking Pose Validator | [1.1.0 Ready to publish](https://www.bohrium.com/developer/detail/posebusters-pose-validator?tab=versions) | [`apps/posebusters/`](apps/posebusters/) |
-| Boltz-2 Co-folding & Affinity | [Project image 1.0 building](apps/boltz2/VERIFICATION.md#玻尔项目镜像) | [`apps/boltz2/`](apps/boltz2/) |
 
 See the [app directories](apps/) for usage guides and available verification records.
 

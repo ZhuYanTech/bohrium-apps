@@ -32,6 +32,18 @@ SMILES 输入按非共价处理，亲和力数值仅作流程演示。
 
 ## 玻尔项目镜像
 
-2026-12-01，部署到 XLab-Project 的 `boltz2:1.0` 记录为构建中，编号 `204458`。
-构建使用 Git 提交 `c0e779a`。依赖检查已通过，正在下载模型文件分片。
-项目镜像和 App 上架进度以平台回读为准。[自定义镜像](https://www.bohrium.com/web-images/custom)
+2026-12-01，XLab-Project 的 `boltz2:1.0` 完成构建和推送，镜像状态为「可用」。
+构建编号 `204458`，使用 Git 提交 [`c0e779a`](https://github.com/ZhuYanTech/bohrium-apps/commit/c0e779a8bc1ab98c98a411932c37c56f80757431)。
+镜像摘要为 `sha256:d74c789098bc8d5a1b9089934482753eae25a5370c00fec90d2b354aed2e403e`。
+[自定义镜像](https://www.bohrium.com/web-images/custom)
+
+构建日志确认三个模型与字典文件的 SHA-256 均通过，Python 依赖、PyTorch 2.7.1
+及 CUDA 12.8、Boltz 命令和 Launching 表单声明均已检查。
+
+## App 版本
+
+标准离线任务 `boltz2-cofolding-affinity` 的版本 `1.0.0` 已发布，
+App 状态为「已上线」，已绑定项目镜像 `boltz2:1.0` 和入口 `/app/launching.py`。
+中英文的介绍、帮助文档和简介均已回读，四份 Markdown 与仓库逐份一致。
+已核对广场检索、公开介绍及使用手册。按本次发布要求直接上架。
+[公开 App](https://www.bohrium.com/apps/boltz2-cofolding-affinity) · [开发者版本页](https://www.bohrium.com/developer/detail/boltz2-cofolding-affinity?tab=versions)
