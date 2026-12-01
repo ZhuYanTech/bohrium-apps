@@ -117,7 +117,7 @@ App 元数据见 [`bohrium/app.json`](bohrium/app.json)。
 ```
 .
 ├── README.md                  本文件
-├── Dockerfile                 任务镜像（CUDA 12.8 + Python 3.11 + boltz[cuda]==2.2.1）
+├── Dockerfile                 任务镜像（CUDA 12.8 + Python 3.10 + boltz[cuda]==2.2.1）
 ├── build-assets.sh            下载并校验模型文件分片
 ├── requirements-boltz2.txt    Boltz-2 运行时依赖（已钉版本）
 ├── requirements-launching.txt Launching 依赖（标准离线任务型镜像用）

@@ -1,6 +1,6 @@
 # 玻尔自定义镜像，可通过 bohr image build --mode remote 提交。
 # 将 APP_SOURCE_REF 设为已推送到 GitHub 的完整提交号。
-FROM mirror.gcr.io/library/python:3.11-slim-bookworm
+FROM registry.dp.tech/public/ubuntu:22.04
 
 ARG APP_SOURCE_REF
 LABEL org.opencontainers.image.title="Boltz-2 Bohrium App" \
@@ -13,8 +13,10 @@ ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 DEBIAN_FRONTEND=noninteractive \
 WORKDIR /app
 
 RUN apt-get update -qq && apt-get install -y --no-install-recommends \
-    build-essential openssh-server supervisor net-tools ca-certificates curl git \
-    && rm -rf /var/lib/apt/lists/*
+    python3.10 python3.10-dev python3-pip build-essential \
+    openssh-server supervisor net-tools ca-certificates curl git \
+    && rm -rf /var/lib/apt/lists/* \
+    && python3 -m pip install --upgrade pip
 
 RUN test "${#APP_SOURCE_REF}" -eq 40 && \
     git init -q /tmp/bohrium-apps && \
@@ -52,7 +54,7 @@ RUN bash /app/build-assets.sh verify && \
     python3 -c "import torch; assert torch.__version__ == '2.7.1+cu128'; assert torch.version.cuda == '12.8'" && \
     boltz predict --help >/dev/null && \
     python3 -c "from launching import Boltz2Options; assert Boltz2Options.schema()['properties']" && \
-    useradd -m -u 10001 boltzuser
+    useradd -m -u 10001 boltzuser && chown boltzuser:boltzuser /app
 USER boltzuser
 
 ENTRYPOINT ["python3", "/app/run_boltz2.py"]
