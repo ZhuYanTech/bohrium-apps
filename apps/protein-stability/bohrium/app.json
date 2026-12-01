@@ -13,7 +13,17 @@
   ],
   "docker": {
     "entrypoint": "/app/launching.py",
-    "python_interpreter": "/usr/bin/python3",
-    "image": "protein-stability:1.0"
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/protein-stability:1.0",
+    "image_id": 204600,
+    "digest": "sha256:25053d45050de8a59c49b3b42b46f02c2a69a315988ec8bda5f7b3bf985fabbb",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/protein-stability",
+    "version": "1.0.0"
   }
 }

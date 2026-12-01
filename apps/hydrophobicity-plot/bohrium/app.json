@@ -6,6 +6,24 @@
   "display_name_en": "Multi-scale Protein Hydrophobicity Plot",
   "description_zh": "按所选量表绘制蛋白质的滑动窗口疏水性曲线，默认用 Eisenberg 一致性量表，导出 PNG、数据表和量表数值。",
   "description_en": "Plot protein hydrophobicity on 17 scales with an adjustable rolling window. Export PNG charts, CSV data, and scale values.",
-  "tags": ["蛋白质", "疏水性", "可视化"],
-  "docker": {"entrypoint": "/app/launching.py", "python_interpreter": "/usr/bin/python3", "image": "hydrophobicity-plot:1.0"}
+  "tags": [
+    "蛋白质",
+    "疏水性",
+    "可视化"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/hydrophobicity-plot:1.0",
+    "image_id": 204601,
+    "digest": "sha256:9eaa93821c721b116d86779c1b144dae6f25ea61d7a928a4fe977f271cb74786",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/hydrophobicity-plot",
+    "version": "1.0.0"
+  }
 }

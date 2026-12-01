@@ -19,6 +19,17 @@
 
 | 玻尔 App | 已发布版本 | 源码目录 |
 | --- | --- | --- |
+| [PDBFixer 结构修复](https://www.bohrium.com/apps/pdb-fixer) | 1.0.0 | [apps/pdb-fixer/](apps/pdb-fixer/) |
+| [IQ-TREE 最大似然系统发育树](https://www.bohrium.com/apps/iq-tree) | 1.0.0 | [apps/iq-tree/](apps/iq-tree/) |
+| [PDB2PQR 静电参数化](https://www.bohrium.com/apps/pdb2pqr) | 1.0.0 | [apps/pdb2pqr/](apps/pdb2pqr/) |
+| [多量表蛋白质疏水性曲线](https://www.bohrium.com/apps/hydrophobicity-plot) | 1.0.0 | [apps/hydrophobicity-plot/](apps/hydrophobicity-plot/) |
+| [DNA 序列翻译为蛋白质](https://www.bohrium.com/apps/dna-to-protein) | 1.0.0 | [apps/dna-to-protein/](apps/dna-to-protein/) |
+| [蛋白质序列稳定性指标](https://www.bohrium.com/apps/protein-stability) | 1.0.0 | [apps/protein-stability/](apps/protein-stability/) |
+| [Clustal Omega 多序列比对](https://www.bohrium.com/apps/clustal-omega) | 1.0.0 | [apps/clustal-omega/](apps/clustal-omega/) |
+| [SMILES 转 PDB](https://www.bohrium.com/apps/smiles-to-pdb) | 1.0.0 | [apps/smiles-to-pdb/](apps/smiles-to-pdb/) |
+| [SMILES 转 SDF](https://www.bohrium.com/apps/smiles-to-sdf) | 1.0.0 | [apps/smiles-to-sdf/](apps/smiles-to-sdf/) |
+| [分子描述符](https://www.bohrium.com/apps/molecular-descriptors) | 1.0.0 | [apps/molecular-descriptors/](apps/molecular-descriptors/) |
+| [蛋白质净电荷曲线](https://www.bohrium.com/apps/charge-plot) | 1.0.0 | [apps/charge-plot/](apps/charge-plot/) |
 | [Chou-Fasman 蛋白质二级结构预测](https://www.bohrium.com/apps/chou-fasman) | 1.0.0 | [apps/chou-fasman/](apps/chou-fasman/) |
 | [SDF 转 PDB](https://www.bohrium.com/apps/sdf-to-pdb) | 1.0.0 | [apps/sdf-to-pdb/](apps/sdf-to-pdb/) |
 | [DNA 序列转 RNA 格式](https://www.bohrium.com/apps/dna-to-rna) | 1.0.0 | [apps/dna-to-rna/](apps/dna-to-rna/) |
@@ -110,6 +121,17 @@ Bohrium Marketplace listings, public pages, and published versions were verified
 
 | Bohrium app | Published version | Source directory |
 | --- | --- | --- |
+| [PDBFixer Structure Repair](https://www.bohrium.com/apps/pdb-fixer) | 1.0.0 | [apps/pdb-fixer/](apps/pdb-fixer/) |
+| [IQ-TREE Maximum Likelihood Phylogeny](https://www.bohrium.com/apps/iq-tree) | 1.0.0 | [apps/iq-tree/](apps/iq-tree/) |
+| [PDB2PQR Electrostatics Preparation](https://www.bohrium.com/apps/pdb2pqr) | 1.0.0 | [apps/pdb2pqr/](apps/pdb2pqr/) |
+| [Multi-scale Protein Hydrophobicity Plot](https://www.bohrium.com/apps/hydrophobicity-plot) | 1.0.0 | [apps/hydrophobicity-plot/](apps/hydrophobicity-plot/) |
+| [DNA to Protein Translation](https://www.bohrium.com/apps/dna-to-protein) | 1.0.0 | [apps/dna-to-protein/](apps/dna-to-protein/) |
+| [Protein Sequence Stability Metrics](https://www.bohrium.com/apps/protein-stability) | 1.0.0 | [apps/protein-stability/](apps/protein-stability/) |
+| [Clustal Omega Multiple Sequence Alignment](https://www.bohrium.com/apps/clustal-omega) | 1.0.0 | [apps/clustal-omega/](apps/clustal-omega/) |
+| [SMILES to PDB Converter](https://www.bohrium.com/apps/smiles-to-pdb) | 1.0.0 | [apps/smiles-to-pdb/](apps/smiles-to-pdb/) |
+| [SMILES to SDF Converter](https://www.bohrium.com/apps/smiles-to-sdf) | 1.0.0 | [apps/smiles-to-sdf/](apps/smiles-to-sdf/) |
+| [Molecular Descriptors](https://www.bohrium.com/apps/molecular-descriptors) | 1.0.0 | [apps/molecular-descriptors/](apps/molecular-descriptors/) |
+| [Protein Net Charge Plot](https://www.bohrium.com/apps/charge-plot) | 1.0.0 | [apps/charge-plot/](apps/charge-plot/) |
 | [Chou-Fasman Secondary Structure](https://www.bohrium.com/apps/chou-fasman) | 1.0.0 | [apps/chou-fasman/](apps/chou-fasman/) |
 | [SDF to PDB Converter](https://www.bohrium.com/apps/sdf-to-pdb) | 1.0.0 | [apps/sdf-to-pdb/](apps/sdf-to-pdb/) |
 | [DNA to RNA Sequence Conversion](https://www.bohrium.com/apps/dna-to-rna) | 1.0.0 | [apps/dna-to-rna/](apps/dna-to-rna/) |

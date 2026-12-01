@@ -13,12 +13,22 @@
   ],
   "docker": {
     "entrypoint": "/app/launching.py",
-    "python_interpreter": "/usr/bin/python3",
-    "image": "smiles-to-sdf:1.0"
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/smiles-to-sdf:1.0",
+    "image_id": 204598,
+    "digest": "sha256:acdbc3440b9364f65dc4d0ccf7a510ad39428c1bce056ae546e5b551adaa3941",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
   },
   "upstream": {
     "repository": "https://github.com/rdkit/rdkit",
     "version": "2025.9.6",
     "license": "BSD-3-Clause"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/smiles-to-sdf",
+    "version": "1.0.0"
   }
 }

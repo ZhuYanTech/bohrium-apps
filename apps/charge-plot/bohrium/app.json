@@ -6,6 +6,24 @@
   "display_name_en": "Protein Net Charge Plot",
   "description_zh": "从蛋白质序列估算 pH 0–14 的净电荷及等电点，导出曲线和原始数据。",
   "description_en": "Estimate protein net charge from pH 0 to 14 and the isoelectric point, with plots and numerical exports.",
-  "tags": ["蛋白质", "理化性质", "等电点"],
-  "docker": {"entrypoint": "/app/launching.py", "python_interpreter": "/usr/bin/python3", "image": "charge-plot:1.0"}
+  "tags": [
+    "蛋白质",
+    "理化性质",
+    "等电点"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/charge-plot:1.0",
+    "image_id": 204603,
+    "digest": "sha256:6a0abf7fb4a3697084f847d83e4b816581f8c017c25ced8bd5ac6c691a6f6f8a",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/charge-plot",
+    "version": "1.0.0"
+  }
 }

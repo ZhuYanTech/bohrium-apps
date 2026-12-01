@@ -6,6 +6,24 @@
   "display_name_en": "IQ-TREE Maximum Likelihood Phylogeny",
   "description_zh": "从序列比对推断最大似然系统发育树，支持 ModelFinder、超快速自举与 SH-aLRT，保留原生树和报告。",
   "description_en": "Infer maximum-likelihood trees from alignments with ModelFinder, ultrafast bootstrap and SH-aLRT. Download native trees and reports.",
-  "tags": ["IQ-TREE", "phylogenetics", "alignment"],
-  "docker": {"entrypoint": "/app/launching.py", "python_interpreter": "/usr/bin/python3", "image": "iq-tree:1.0"}
+  "tags": [
+    "IQ-TREE",
+    "phylogenetics",
+    "alignment"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/iq-tree:1.0",
+    "image_id": 204596,
+    "digest": "sha256:d1aa737d5d6d764d1344f73db7e9d27bced81a3171d3b25a63a168bddba15906",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/iq-tree",
+    "version": "1.0.0"
+  }
 }

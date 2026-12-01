@@ -6,11 +6,29 @@
   "display_name_en": "Clustal Omega Multiple Sequence Alignment",
   "description_zh": "使用 Clustal Omega 比对蛋白质或核酸序列及已有比对，导出多种比对格式及可选引导树与距离矩阵。",
   "description_en": "Align protein or nucleotide sequences and profiles with Clustal Omega. Export alignments, distances and guide trees.",
-  "tags": ["Clustal Omega", "Alignment", "Sequence analysis"],
+  "tags": [
+    "Clustal Omega",
+    "Alignment",
+    "Sequence analysis"
+  ],
   "docker": {
     "entrypoint": "/app/launching.py",
-    "python_interpreter": "/usr/bin/python3",
-    "image": "clustal-omega:1.0"
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/clustal-omega:1.0",
+    "image_id": 204604,
+    "digest": "sha256:58e9a43609651816ee4dcfcd181acac23506d10f26628705e73203873a32591f",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
   },
-  "upstream": {"repository": "https://github.com/GSLBiotech/clustal-omega", "version": "1.2.4", "license": "GPL-2.0"}
+  "upstream": {
+    "repository": "https://github.com/GSLBiotech/clustal-omega",
+    "version": "1.2.4",
+    "license": "GPL-2.0"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/clustal-omega",
+    "version": "1.0.0"
+  }
 }

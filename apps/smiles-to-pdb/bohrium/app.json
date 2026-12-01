@@ -13,12 +13,22 @@
   ],
   "docker": {
     "entrypoint": "/app/launching.py",
-    "python_interpreter": "/usr/bin/python3",
-    "image": "smiles-to-pdb:1.0"
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/smiles-to-pdb:1.0",
+    "image_id": 204599,
+    "digest": "sha256:a757019b208dcb96582464a47c99fc01c4e81ac9aaf9cefa6d927ebe062e68b6",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
   },
   "upstream": {
     "repository": "https://github.com/rdkit/rdkit",
     "version": "2025.9.6",
     "license": "BSD-3-Clause"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/smiles-to-pdb",
+    "version": "1.0.0"
   }
 }

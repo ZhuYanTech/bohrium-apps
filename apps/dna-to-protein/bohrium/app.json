@@ -13,7 +13,17 @@
   ],
   "docker": {
     "entrypoint": "/app/launching.py",
-    "python_interpreter": "/usr/bin/python3",
-    "image": "dna-to-protein:1.0"
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/dna-to-protein:1.0",
+    "image_id": 204595,
+    "digest": "sha256:8bae3730932419813f3a5a6db9052014e6dd739971b7e737ed8887dc3f48e492",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/dna-to-protein",
+    "version": "1.0.0"
   }
 }

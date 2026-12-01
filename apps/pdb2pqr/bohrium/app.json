@@ -13,7 +13,17 @@
   ],
   "docker": {
     "entrypoint": "/app/launching.py",
-    "python_interpreter": "/usr/bin/python3",
-    "image": "pdb2pqr:1.0"
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/pdb2pqr:1.0",
+    "image_id": 204608,
+    "digest": "sha256:573067f1bd3ac64052fd89999d4047dfe4a915b3550e1c0832aaac0f0caf9e52",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/pdb2pqr",
+    "version": "1.0.0"
   }
 }

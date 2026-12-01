@@ -6,6 +6,24 @@
   "display_name_en": "PDBFixer Structure Repair",
   "description_zh": "整理 PDB 或 mmCIF 坐标，选择性补全缺失重原子、氢原子和残基，并导出修复后的结构及处理记录。",
   "description_en": "Repair PDB or mmCIF coordinates by adding selected missing atoms, hydrogens, and residues. Export the repaired structure and a processing record.",
-  "tags": ["PDBFixer", "structure preparation", "OpenMM"],
-  "docker": {"entrypoint": "/app/launching.py", "python_interpreter": "/usr/bin/python3", "image": "pdb-fixer:1.0"}
+  "tags": [
+    "PDBFixer",
+    "structure preparation",
+    "OpenMM"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/pdb-fixer:1.0",
+    "image_id": 204552,
+    "digest": "sha256:de52b7b0dacc391513f4ffd85700e11cce92848457f245c33764614a4633ef5f",
+    "source_revision": "c98cd748642a256242a4a9a7899bb69022caa645",
+    "build_mode": "remote",
+    "architecture": "linux/amd64"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/pdb-fixer",
+    "version": "1.0.0"
+  }
 }
