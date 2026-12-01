@@ -2,7 +2,7 @@
 # 构建方式：粘贴至玻尔「自定义镜像」的 Dockerfile 输入框。
 # 在网页提交时把 APP_SOURCE_REF 的默认值改成已推送的完整提交号。
 # 基础环境：Python 3.10、PyTorch 2.10、CUDA 12.9（OpenFold3 推荐环境）。
-FROM nvidia/cuda:12.9.0-base-ubuntu22.04
+FROM mirror.gcr.io/nvidia/cuda:12.9.0-base-ubuntu22.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
     TZ=UTC \

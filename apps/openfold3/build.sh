@@ -39,8 +39,7 @@ CKPT_PART_SIZE=600000000
 CKPT_PART_COUNT=4
 
 # PyTorch 2.10.0+cu129 的依赖（精确版本取自 torch wheel 的 METADATA，
-# 与 torch 2.10.0 配套；分 6 步装，每步一个镜像层，单层控制在约 1.2 GB 以内，
-# 避免超过 Bohrium 仓库的单层上限）。
+# 与 torch 2.10.0 配套；分 6 步安装，各用一个镜像层。
 TORCH_INDEX=https://download.pytorch.org/whl/cu129
 # A：cuDNN（最大的一块，单独一层）
 NVIDIA_A="nvidia-cudnn-cu12==9.10.2.21"
@@ -133,7 +132,7 @@ PY
   obabel -L formats | grep -E '^smi[[:space:]]' >/dev/null
   run_openfold predict --help >/dev/null
   python3 "$APP_DIR/run_openfold3.py" --help >/dev/null
-  python3 -c "from launching import OpenFold3Options; assert OpenFold3Options.schema()['properties']"
+  PYTHONPATH="$APP_DIR" python3 -c "from launching import OpenFold3Options; assert OpenFold3Options.schema()['properties']"
   echo "== 构建完成 =="
 }
 
