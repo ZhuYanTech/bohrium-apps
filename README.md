@@ -19,6 +19,8 @@
 
 | 玻尔 App | 已发布版本 | 源码目录 |
 | --- | --- | --- |
+| [DSSP 蛋白质二级结构注释](https://www.bohrium.com/apps/dssp) | 1.0.0 | [apps/dssp/](apps/dssp/) |
+| [分子动力学轨迹分析](https://www.bohrium.com/apps/md-trajectory-analysis) | 1.0.0 | [apps/md-trajectory-analysis/](apps/md-trajectory-analysis/) |
 | [PeptideBuilder 理想化肽链构象](https://www.bohrium.com/apps/peptidebuilder) | 1.0.0 | [apps/peptidebuilder/](apps/peptidebuilder/) |
 | [多格式转 FASTA](https://www.bohrium.com/apps/fasta-converter) | 1.0.0 | [apps/fasta-converter/](apps/fasta-converter/) |
 | [MOL2 转 SMILES](https://www.bohrium.com/apps/mol2-to-smiles) | 1.0.0 | [apps/mol2-to-smiles/](apps/mol2-to-smiles/) |
@@ -125,6 +127,8 @@ Bohrium Marketplace listings, public pages, and published versions were verified
 
 | Bohrium app | Published version | Source directory |
 | --- | --- | --- |
+| [DSSP Protein Secondary Structure](https://www.bohrium.com/apps/dssp) | 1.0.0 | [apps/dssp/](apps/dssp/) |
+| [Molecular Dynamics Trajectory Analysis](https://www.bohrium.com/apps/md-trajectory-analysis) | 1.0.0 | [apps/md-trajectory-analysis/](apps/md-trajectory-analysis/) |
 | [PeptideBuilder Idealized Peptide Geometry](https://www.bohrium.com/apps/peptidebuilder) | 1.0.0 | [apps/peptidebuilder/](apps/peptidebuilder/) |
 | [Multi-format FASTA Converter](https://www.bohrium.com/apps/fasta-converter) | 1.0.0 | [apps/fasta-converter/](apps/fasta-converter/) |
 | [MOL2 to SMILES Converter](https://www.bohrium.com/apps/mol2-to-smiles) | 1.0.0 | [apps/mol2-to-smiles/](apps/mol2-to-smiles/) |

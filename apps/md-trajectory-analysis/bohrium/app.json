@@ -13,7 +13,17 @@
   ],
   "docker": {
     "entrypoint": "/app/launching.py",
-    "python_interpreter": "/usr/bin/python3",
-    "image": "md-trajectory-analysis:1.0"
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/md-trajectory-analysis:1.0",
+    "image_id": 204632,
+    "digest": "sha256:6aa27502a46ec89399bbd5edaa30f90e701aa0543d16e08665110f93b366a4d4",
+    "source_revision": "7fe8b0d31a505f18428c29ea271faefcbd403408",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/md-trajectory-analysis",
+    "version": "1.0.0"
   }
 }
