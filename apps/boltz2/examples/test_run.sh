@@ -167,5 +167,5 @@ EOF
 if [ $? -eq 0 ]; then ok "按 2.2.1 真实布局收集输出成功"; else bad "输出收集失败，见 /tmp/boltz2-collect.log"; fi
 
 echo ""
-echo "结果：通过 $PASS，失败 $FAIL（主输出目录：$OUT）"
+echo "结果：通过 ${PASS}，失败 ${FAIL}（主输出目录：${OUT}）"
 [ "$FAIL" -eq 0 ]

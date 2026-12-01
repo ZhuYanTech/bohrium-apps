@@ -46,9 +46,12 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 BOLTZ_VERSION = "2.2.1"
+BUNDLED_ASSETS = ("boltz2_conf.ckpt", "boltz2_aff.ckpt", "mols.tar")
 PROTEIN_CHAIN = "A"
 LIGAND_CHAIN = "B"
 
@@ -436,6 +439,27 @@ def write_report(out_dir: Path, summary: dict, confidence: dict | None,
 
 # ---------------------------------------------------------------- 运行 Boltz
 
+@contextmanager
+def prepare_cache(cache_dir: str):
+    """将镜像预置分片拼接到当前任务的临时缓存。"""
+    source = Path(cache_dir).expanduser()
+    first_part = source / f"{BUNDLED_ASSETS[0]}.part.0"
+    if not first_part.is_file():
+        yield cache_dir
+        return
+
+    with tempfile.TemporaryDirectory(prefix="boltz2-") as temp_dir:
+        try:
+            for name in BUNDLED_ASSETS:
+                with (Path(temp_dir) / name).open("wb") as output:
+                    for part in range(4):
+                        with (source / f"{name}.part.{part}").open("rb") as input_file:
+                            shutil.copyfileobj(input_file, output, length=1024 * 1024)
+        except OSError as exc:
+            raise RuntimeError(f"无法还原镜像中的 Boltz-2 模型缓存：{exc}") from exc
+        yield temp_dir
+
+
 def run_boltz(boltz_cmd: str, yaml_path: Path, out_dir: Path, cache_dir: str,
               use_msa_server: bool, msa_server_url: str, use_potentials: bool,
               recycling: int, sampling: int, samples: int, step_scale: float,
@@ -703,12 +727,13 @@ def main(argv: list[str] | None = None) -> int:
                  or str(Path.home() / ".boltz"))
     stem = "input"
     try:
-        code = run_boltz(args.boltz_cmd, yaml_path, args.out_dir, cache_dir,
-                         use_msa_server, args.msa_server_url, args.use_potentials,
-                         args.recycling_steps, args.sampling_steps,
-                         args.diffusion_samples, args.step_scale,
-                         args.output_format, args.affinity_samples,
-                         args.affinity_steps)
+        with prepare_cache(cache_dir) as task_cache:
+            code = run_boltz(args.boltz_cmd, yaml_path, args.out_dir, task_cache,
+                             use_msa_server, args.msa_server_url, args.use_potentials,
+                             args.recycling_steps, args.sampling_steps,
+                             args.diffusion_samples, args.step_scale,
+                             args.output_format, args.affinity_samples,
+                             args.affinity_steps)
     except RuntimeError as exc:
         print(f"错误：{exc}", file=sys.stderr)
         return 3

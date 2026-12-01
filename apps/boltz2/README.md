@@ -68,14 +68,16 @@ bash examples/test_run.sh
 ## Docker 运行
 
 ```bash
-docker build -t zhuyan/boltz2-bohrium-app:1.0 .
-docker run --rm --gpus all -v "$PWD:/work" zhuyan/boltz2-bohrium-app:1.0 \
+docker build --platform linux/amd64 --build-arg APP_SOURCE_REF="$(git rev-parse HEAD)" \
+  -t zhuyan-xlab/boltz2:1.0 .
+docker run --rm --gpus all -v "$PWD:/work" zhuyan-xlab/boltz2:1.0 \
   --sequence-file /work/examples/kras-g12c-sotorasib/sequence.txt \
   --ligand-smiles "$(cat /work/examples/kras-g12c-sotorasib/ligand.smi)" \
   --out-dir /work/boltz2-output
 ```
 
-镜像尚未构建（见 VERIFICATION.md）。
+玻尔项目镜像的构建与验证状态见 [部署步骤](bohrium/bohrium-publish.md)
+和 [验收记录](VERIFICATION.md)。模型及字典按分片随镜像分发，任务启动后在临时目录还原。
 
 ## MSA 三种模式
 
@@ -115,7 +117,8 @@ App 元数据见 [`bohrium/app.json`](bohrium/app.json)。
 ```
 .
 ├── README.md                  本文件
-├── Dockerfile                 任务镜像（CUDA 12.4 + Python 3.11 + boltz[cuda]==2.2.1，权重烤进镜像）
+├── Dockerfile                 任务镜像（CUDA 12.8 + Python 3.11 + boltz[cuda]==2.2.1）
+├── build-assets.sh            下载并校验模型文件分片
 ├── requirements-boltz2.txt    Boltz-2 运行时依赖（已钉版本）
 ├── requirements-launching.txt Launching 依赖（标准离线任务型镜像用）
 ├── run_boltz2.py              命令行封装：生成 YAML → 调 boltz predict → 解析 JSON → 中文报告
