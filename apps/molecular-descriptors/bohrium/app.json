@@ -1,0 +1,16 @@
+{
+  "app_id": "molecular-descriptors",
+  "name": "molecular-descriptors",
+  "version": "1.0.0",
+  "display_name_zh": "分子描述符",
+  "display_name_en": "Molecular Descriptors",
+  "description_zh": "从小分子 SMILES 计算物化性质、类药性评分、完整 RDKit 描述符及结构指纹。",
+  "description_en": "Calculate physicochemical properties, drug-likeness scores, RDKit descriptors and fingerprints from small-molecule SMILES.",
+  "tags": ["SMILES", "RDKit", "Molecular descriptors"],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/bin/python3",
+    "image": "molecular-descriptors:1.0"
+  },
+  "upstream": {"repository": "https://github.com/rdkit/rdkit", "version": "2025.9.6", "license": "BSD-3-Clause"}
+}

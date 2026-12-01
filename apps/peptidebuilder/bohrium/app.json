@@ -1,0 +1,11 @@
+{
+  "app_id": "peptidebuilder",
+  "name": "peptidebuilder",
+  "version": "1.0.0",
+  "display_name_zh": "PeptideBuilder 理想化肽链构象",
+  "display_name_en": "PeptideBuilder Idealized Peptide Geometry",
+  "description_zh": "按固定构象预设展示短肽的理想化几何，导出 PDB 坐标及模型摘要。",
+  "description_en": "Visualize idealized geometry for a short peptide using fixed conformational presets. Export PDB coordinates and a summary.",
+  "tags": ["肽链", "结构生物学", "教学"],
+  "docker": {"entrypoint": "/app/launching.py", "python_interpreter": "/usr/bin/python3", "image": "peptidebuilder:1.0"}
+}

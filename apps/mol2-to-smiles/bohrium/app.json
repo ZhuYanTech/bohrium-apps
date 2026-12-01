@@ -1,0 +1,25 @@
+{
+  "app_id": "mol2-to-smiles",
+  "name": "mol2-to-smiles",
+  "version": "1.0.0",
+  "display_name_zh": "MOL2 转 SMILES",
+  "display_name_en": "MOL2 to SMILES Converter",
+  "description_zh": "将 Tripos MOL2 小分子结构转为带立体信息的规范化 SMILES，支持多记录和失败明细。",
+  "description_en": "Convert Tripos MOL2 molecules to canonical isomeric SMILES with per-record results and a batch download.",
+  "tags": ["MOL2", "SMILES", "Format conversion"],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/bin/python3",
+    "image": "mol2-to-smiles:1.0"
+  },
+  "upstream": {
+    "repository": "https://github.com/rdkit/rdkit",
+    "version": "2025.9.6",
+    "license": "BSD-3-Clause",
+    "fallback": {
+      "repository": "https://github.com/openbabel/openbabel",
+      "version": "3.1.1",
+      "license": "GPL-2.0"
+    }
+  }
+}

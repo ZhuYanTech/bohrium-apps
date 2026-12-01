@@ -1,0 +1,11 @@
+{
+  "app_id": "charge-plot",
+  "name": "charge-plot",
+  "version": "1.0.0",
+  "display_name_zh": "蛋白质净电荷曲线",
+  "display_name_en": "Protein Net Charge Plot",
+  "description_zh": "从蛋白质序列估算 pH 0–14 的净电荷及等电点，导出曲线和原始数据。",
+  "description_en": "Estimate protein net charge from pH 0 to 14 and the isoelectric point, with plots and numerical exports.",
+  "tags": ["蛋白质", "理化性质", "等电点"],
+  "docker": {"entrypoint": "/app/launching.py", "python_interpreter": "/usr/bin/python3", "image": "charge-plot:1.0"}
+}
