@@ -1,0 +1,12 @@
+{
+  "version": "4.2.3",
+  "upstream": "https://github.com/Discngine/fpocket",
+  "source_revision": "4bb0d8447f62fee77e2c3c29f54b5fcaf5e2c066",
+  "target": "bin/fpocket",
+  "compiler": "GCC 12.2 on Debian Bookworm linux/amd64",
+  "vendored_artifact": {
+    "path": "assets/fpocket-linux-amd64.gz",
+    "sha256": "700516a0dab86d6511c0493c1065472d985ed07d6ae59b9e866ae3ac46893b0f",
+    "architecture": "linux/amd64"
+  }
+}
