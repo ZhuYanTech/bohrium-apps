@@ -14,6 +14,17 @@
   "docker": {
     "entrypoint": "/app/launching.py",
     "python_interpreter": "/usr/local/bin/python3",
-    "image": "isoelectric-point-calculator:1.0"
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/isoelectric-point-calculator:1.0",
+    "image_id": 205759,
+    "digest": "sha256:645fbdc87f259a6339134cf58e92e68b3b767dab18dbb738489b2e0d44bc4e18",
+    "source_revision": "7b248d13e4e4ab32564054ee75371a46e5156698",
+    "build_mode": "remote",
+    "architecture": "linux/amd64",
+    "runtime_parent": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/orf-finder@sha256:12d8399c08bfec733f648b98fa01558ef30d9d8852cb3bbfac5324d8bf5c411a"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/isoelectric-point-calculator",
+    "version": "1.0.0"
   }
 }

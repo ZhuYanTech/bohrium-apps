@@ -14,6 +14,17 @@
   "docker": {
     "entrypoint": "/app/launching.py",
     "python_interpreter": "/usr/local/bin/python3",
-    "image": "usalign:1.0"
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/usalign:1.0",
+    "image_id": 205766,
+    "digest": "sha256:16aa6ce4bda820d6454c5f41a8c904afdc49dc675d65e69e7bc7e4b9d6b91b1c",
+    "source_revision": "ce72306a32516c1f7ad56d379f3519f5282fe20b",
+    "build_mode": "remote",
+    "architecture": "linux/amd64",
+    "runtime_parent": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/rna-to-dna@sha256:3df613766606894306ce72608d4649f18ab9513c7e2529c4b417e6c0c0f320ab"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/usalign",
+    "version": "1.0.0"
   }
 }

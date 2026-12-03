@@ -1,0 +1,10 @@
+FROM registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/rna-to-dna@sha256:3df613766606894306ce72608d4649f18ab9513c7e2529c4b417e6c0c0f320ab
+LABEL org.opencontainers.image.source="https://github.com/ZhuYanTech/bohrium-apps" org.opencontainers.image.revision="ce72306a32516c1f7ad56d379f3519f5282fe20b"
+WORKDIR /app
+# Install the verified linux/amd64 artifact from the published revision.
+ADD https://raw.githubusercontent.com/ZhuYanTech/bohrium-apps/ce72306a32516c1f7ad56d379f3519f5282fe20b/apps/usalign/bohrium/assets/USalign-linux-amd64.gz /tmp/USalign-linux-amd64.gz
+RUN echo "96a88c4796349c28134e52d0ee8534dd2c28fa781b735b3d4d1a9bdb05d48474  /tmp/USalign-linux-amd64.gz" | sha256sum -c - && mkdir -p /opt/native && gzip -dc /tmp/USalign-linux-amd64.gz > /opt/native/USalign && chmod +x /opt/native/USalign && rm /tmp/USalign-linux-amd64.gz
+ADD https://raw.githubusercontent.com/ZhuYanTech/bohrium-apps/ce72306a32516c1f7ad56d379f3519f5282fe20b/apps/usalign/bohrium/assets/LICENSE-USALIGN.txt /opt/native/LICENSE-USALIGN.txt
+# Install this application's entry point from the published commit.
+ADD https://raw.githubusercontent.com/ZhuYanTech/bohrium-apps/ce72306a32516c1f7ad56d379f3519f5282fe20b/apps/usalign/launching.py /app/launching.py
+ADD https://raw.githubusercontent.com/ZhuYanTech/bohrium-apps/ce72306a32516c1f7ad56d379f3519f5282fe20b/apps/usalign/tool.py /app/tool.py

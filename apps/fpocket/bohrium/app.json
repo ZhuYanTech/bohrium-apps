@@ -14,6 +14,17 @@
   "docker": {
     "entrypoint": "/app/launching.py",
     "python_interpreter": "/usr/local/bin/python3",
-    "image": "fpocket:1.0"
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/fpocket:1.0",
+    "image_id": 205767,
+    "digest": "sha256:8227b80191d152b9c2f075309a371015681642914a6e1bc19944cb876be9d1f4",
+    "source_revision": "c03c4e3522139853af3f50b11387ecd6473219b7",
+    "build_mode": "remote",
+    "architecture": "linux/amd64",
+    "runtime_parent": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/rna-to-dna@sha256:3df613766606894306ce72608d4649f18ab9513c7e2529c4b417e6c0c0f320ab"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/fpocket",
+    "version": "1.0.0"
   }
 }

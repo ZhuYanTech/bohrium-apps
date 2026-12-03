@@ -21,6 +21,13 @@
 
 | 玻尔 App | 已发布版本 | 源码目录 |
 | --- | --- | --- |
+| [Fpocket 几何口袋分析](https://www.bohrium.com/apps/fpocket) | 1.0.0 | [apps/fpocket/](apps/fpocket/) |
+| [US-align 通用结构比对](https://www.bohrium.com/apps/usalign) | 1.0.0 | [apps/usalign/](apps/usalign/) |
+| [DockQ 结构对接质量评分](https://www.bohrium.com/apps/dockq) | 1.0.0 | [apps/dockq/](apps/dockq/) |
+| [RAxML-NG 系统发育树](https://www.bohrium.com/apps/raxml-ng) | 1.0.0 | [apps/raxml-ng/](apps/raxml-ng/) |
+| [PDB 转 MOL2](https://www.bohrium.com/apps/pdb-to-mol2) | 1.0.0 | [apps/pdb-to-mol2/](apps/pdb-to-mol2/) |
+| [PDB 转 SDF](https://www.bohrium.com/apps/pdb-to-sdf) | 1.0.0 | [apps/pdb-to-sdf/](apps/pdb-to-sdf/) |
+| [蛋白质与多肽等电点计算](https://www.bohrium.com/apps/isoelectric-point-calculator) | 1.0.0 | [apps/isoelectric-point-calculator/](apps/isoelectric-point-calculator/) |
 | [SMILES 转 PDBQT](https://www.bohrium.com/apps/smiles-to-pdbqt) | 1.0.0 | [apps/smiles-to-pdbqt/](apps/smiles-to-pdbqt/) |
 | [MAFFT 多序列比对](https://www.bohrium.com/apps/mafft) | 1.0.0 | [apps/mafft/](apps/mafft/) |
 | [SDF 转 PDBQT](https://www.bohrium.com/apps/sdf-to-pdbqt) | 1.0.0 | [apps/sdf-to-pdbqt/](apps/sdf-to-pdbqt/) |
@@ -144,6 +151,13 @@ Bohrium Marketplace listings, public pages, and published versions were verified
 
 | Bohrium app | Published version | Source directory |
 | --- | --- | --- |
+| [Fpocket Geometric Pocket Analysis](https://www.bohrium.com/apps/fpocket) | 1.0.0 | [apps/fpocket/](apps/fpocket/) |
+| [US-align Structure Alignment](https://www.bohrium.com/apps/usalign) | 1.0.0 | [apps/usalign/](apps/usalign/) |
+| [DockQ Structural Comparison](https://www.bohrium.com/apps/dockq) | 1.0.0 | [apps/dockq/](apps/dockq/) |
+| [RAxML-NG Phylogenetic Inference](https://www.bohrium.com/apps/raxml-ng) | 1.0.0 | [apps/raxml-ng/](apps/raxml-ng/) |
+| [PDB to MOL2](https://www.bohrium.com/apps/pdb-to-mol2) | 1.0.0 | [apps/pdb-to-mol2/](apps/pdb-to-mol2/) |
+| [PDB to SDF](https://www.bohrium.com/apps/pdb-to-sdf) | 1.0.0 | [apps/pdb-to-sdf/](apps/pdb-to-sdf/) |
+| [Protein and Peptide Isoelectric Point](https://www.bohrium.com/apps/isoelectric-point-calculator) | 1.0.0 | [apps/isoelectric-point-calculator/](apps/isoelectric-point-calculator/) |
 | [SMILES to PDBQT](https://www.bohrium.com/apps/smiles-to-pdbqt) | 1.0.0 | [apps/smiles-to-pdbqt/](apps/smiles-to-pdbqt/) |
 | [MAFFT Multiple Sequence Alignment](https://www.bohrium.com/apps/mafft) | 1.0.0 | [apps/mafft/](apps/mafft/) |
 | [SDF to PDBQT](https://www.bohrium.com/apps/sdf-to-pdbqt) | 1.0.0 | [apps/sdf-to-pdbqt/](apps/sdf-to-pdbqt/) |

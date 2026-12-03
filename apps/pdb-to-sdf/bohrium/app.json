@@ -14,6 +14,17 @@
   "docker": {
     "entrypoint": "/app/launching.py",
     "python_interpreter": "/usr/local/bin/python3",
-    "image": "pdb-to-sdf:1.0"
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/pdb-to-sdf:1.0",
+    "image_id": 205758,
+    "digest": "sha256:fb4b349c876425bd98bda6b4ec091b96b485649508a5c8e1061a049d94a0a4ef",
+    "source_revision": "7b248d13e4e4ab32564054ee75371a46e5156698",
+    "build_mode": "remote",
+    "architecture": "linux/amd64",
+    "runtime_parent": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/molecular-descriptors@sha256:18aaeba0daf40b0723cd6c7fdba8962d901e493d2b1810776471c856afd8395c"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/pdb-to-sdf",
+    "version": "1.0.0"
   }
 }

@@ -14,6 +14,17 @@
   "docker": {
     "entrypoint": "/app/launching.py",
     "python_interpreter": "/usr/local/bin/python3",
-    "image": "dockq:1.0"
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/dockq:1.0",
+    "image_id": 205762,
+    "digest": "sha256:505fd7f554de4ce928778cf02eb90ff0fc10ade5dc59e1d67fce92dc35b013b4",
+    "source_revision": "ce72306a32516c1f7ad56d379f3519f5282fe20b",
+    "build_mode": "remote",
+    "architecture": "linux/amd64",
+    "runtime_parent": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/orf-finder@sha256:12d8399c08bfec733f648b98fa01558ef30d9d8852cb3bbfac5324d8bf5c411a"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/dockq",
+    "version": "1.0.0"
   }
 }

@@ -14,6 +14,17 @@
   "docker": {
     "entrypoint": "/app/launching.py",
     "python_interpreter": "/usr/local/bin/python3",
-    "image": "raxml-ng:1.0"
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/raxml-ng:1.0",
+    "image_id": 205752,
+    "digest": "sha256:e7b73999cc96d6a89a7689401d390719fbb8e9a6ccdddc624576e964ac5e3bdc",
+    "source_revision": "ce72306a32516c1f7ad56d379f3519f5282fe20b",
+    "build_mode": "remote",
+    "architecture": "linux/amd64",
+    "runtime_parent": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/rna-to-dna@sha256:3df613766606894306ce72608d4649f18ab9513c7e2529c4b417e6c0c0f320ab"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/raxml-ng",
+    "version": "1.0.0"
   }
 }

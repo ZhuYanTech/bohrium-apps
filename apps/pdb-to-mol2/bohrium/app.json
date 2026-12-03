@@ -14,6 +14,17 @@
   "docker": {
     "entrypoint": "/app/launching.py",
     "python_interpreter": "/usr/local/bin/python3",
-    "image": "pdb-to-mol2:1.0"
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/pdb-to-mol2:1.0",
+    "image_id": 205760,
+    "digest": "sha256:d00a347db12f4a7231ba86a8b14fcd26f29c1afa9deb3cbc3c9ce5ea210cfe50",
+    "source_revision": "7b248d13e4e4ab32564054ee75371a46e5156698",
+    "build_mode": "remote",
+    "architecture": "linux/amd64",
+    "runtime_parent": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/open-babel@sha256:e57806329ba7e9f4fc3395112c17e1cc3aadeda694b88aa14c68c54356d00304"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/pdb-to-mol2",
+    "version": "1.0.0"
   }
 }

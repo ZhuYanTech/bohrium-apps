@@ -1,0 +1,10 @@
+FROM registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/rna-to-dna@sha256:3df613766606894306ce72608d4649f18ab9513c7e2529c4b417e6c0c0f320ab
+LABEL org.opencontainers.image.source="https://github.com/ZhuYanTech/bohrium-apps" org.opencontainers.image.revision="ce72306a32516c1f7ad56d379f3519f5282fe20b"
+WORKDIR /app
+# Install the verified linux/amd64 artifact from the published revision.
+ADD https://raw.githubusercontent.com/ZhuYanTech/bohrium-apps/ce72306a32516c1f7ad56d379f3519f5282fe20b/apps/raxml-ng/bohrium/assets/raxml-ng-linux-amd64.gz /tmp/raxml-ng-linux-amd64.gz
+RUN echo "5d0a7d6396a66082523ba6a1c58bc30dc13354a789b83945d69ee09f4ae882b8  /tmp/raxml-ng-linux-amd64.gz" | sha256sum -c - && mkdir -p /opt/native && gzip -dc /tmp/raxml-ng-linux-amd64.gz > /opt/native/raxml-ng && chmod +x /opt/native/raxml-ng && rm /tmp/raxml-ng-linux-amd64.gz
+ADD https://raw.githubusercontent.com/ZhuYanTech/bohrium-apps/ce72306a32516c1f7ad56d379f3519f5282fe20b/apps/raxml-ng/bohrium/assets/LICENSE-RAXML-NG.txt /opt/native/LICENSE-RAXML-NG.txt
+# Install this application's entry point from the published commit.
+ADD https://raw.githubusercontent.com/ZhuYanTech/bohrium-apps/ce72306a32516c1f7ad56d379f3519f5282fe20b/apps/raxml-ng/launching.py /app/launching.py
+ADD https://raw.githubusercontent.com/ZhuYanTech/bohrium-apps/ce72306a32516c1f7ad56d379f3519f5282fe20b/apps/raxml-ng/tool.py /app/tool.py
