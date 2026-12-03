@@ -1,0 +1,19 @@
+{
+  "app_id": "usalign",
+  "name": "usalign",
+  "version": "1.0.0",
+  "display_name_zh": "US-align 通用结构比对",
+  "display_name_en": "US-align Structure Alignment",
+  "description_zh": "叠合两份已有生物大分子坐标，输出 TM-score、比对和刚体变换。",
+  "description_en": "Superpose two existing structures and export TM-scores, alignment and the rigid-body transformation.",
+  "tags": [
+    "protein structure",
+    "structure alignment",
+    "US-align"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "usalign:1.0"
+  }
+}

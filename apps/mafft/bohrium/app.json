@@ -1,0 +1,19 @@
+{
+  "app_id": "mafft",
+  "name": "mafft",
+  "version": "1.0.0",
+  "display_name_zh": "MAFFT 多序列比对",
+  "display_name_en": "MAFFT Multiple Sequence Alignment",
+  "description_zh": "使用 MAFFT 对核酸或蛋白质进行多序列比对，可选自动、快速及迭代精炼模式。",
+  "description_en": "Align nucleotide or protein sequences with MAFFT automatic, fast or iterative refinement modes.",
+  "tags": [
+    "FASTA",
+    "MAFFT",
+    "sequence alignment"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "mafft:1.0"
+  }
+}

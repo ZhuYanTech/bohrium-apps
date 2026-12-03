@@ -1,0 +1,19 @@
+{
+  "app_id": "raxml-ng",
+  "name": "raxml-ng",
+  "version": "1.0.0",
+  "display_name_zh": "RAxML-NG 系统发育树",
+  "display_name_en": "RAxML-NG Phylogenetic Inference",
+  "description_zh": "从已有序列比对构建最大似然系统发育树，支持自举及原生树文件导出。",
+  "description_en": "Infer maximum-likelihood trees from existing alignments with native RAxML-NG outputs.",
+  "tags": [
+    "phylogenetics",
+    "RAxML",
+    "sequence analysis"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "raxml-ng:1.0"
+  }
+}

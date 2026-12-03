@@ -1,0 +1,19 @@
+{
+  "app_id": "sdf-to-pdbqt",
+  "name": "sdf-to-pdbqt",
+  "version": "1.0.0",
+  "display_name_zh": "SDF 转 PDBQT",
+  "display_name_en": "SDF to PDBQT",
+  "description_zh": "用 Meeko 将带三维坐标的小分子 SDF 转换为 PDBQT，并逐条报告转换状态。",
+  "description_en": "Convert existing 3D small-molecule SDF records to PDBQT with Meeko.",
+  "tags": [
+    "SDF",
+    "PDBQT",
+    "Meeko"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "sdf-to-pdbqt:1.0"
+  }
+}

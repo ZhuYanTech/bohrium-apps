@@ -1,0 +1,19 @@
+{
+  "app_id": "smiles-to-pdbqt",
+  "name": "smiles-to-pdbqt",
+  "version": "1.0.0",
+  "display_name_zh": "SMILES 转 PDBQT",
+  "display_name_en": "SMILES to PDBQT",
+  "description_zh": "为已有小分子 SMILES 生成三维构象，并通过 Meeko 导出 PDBQT。",
+  "description_en": "Generate a 3D representation of existing small-molecule SMILES and export PDBQT.",
+  "tags": [
+    "SMILES",
+    "PDBQT",
+    "Meeko"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "smiles-to-pdbqt:1.0"
+  }
+}

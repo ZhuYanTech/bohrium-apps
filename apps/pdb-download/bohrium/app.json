@@ -1,0 +1,19 @@
+{
+  "app_id": "pdb-download",
+  "name": "pdb-download",
+  "version": "1.0.0",
+  "display_name_zh": "PDB 实验结构下载",
+  "display_name_en": "PDB Structure Download",
+  "description_zh": "按实验结构的公开 PDB 编号下载 PDB、mmCIF 或序列 FASTA。",
+  "description_en": "Download public experimental PDB entries as PDB, mmCIF or sequence FASTA.",
+  "tags": [
+    "PDB",
+    "mmCIF",
+    "structure preparation"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "pdb-download:1.0"
+  }
+}

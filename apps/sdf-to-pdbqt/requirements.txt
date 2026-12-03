@@ -1,0 +1,6 @@
+dp-launching-app==0.1.0a1
+rdkit==2025.9.6
+numpy==1.26.4
+meeko==0.7.1
+gemmi==0.7.5
+scipy==1.17.1
