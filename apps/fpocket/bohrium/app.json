@@ -1,0 +1,19 @@
+{
+  "app_id": "fpocket",
+  "name": "fpocket",
+  "version": "1.0.0",
+  "display_name_zh": "Fpocket 几何口袋分析",
+  "display_name_en": "Fpocket Geometric Pocket Analysis",
+  "description_zh": "对已有蛋白质坐标进行几何空腔识别，导出候选口袋和原生描述符。",
+  "description_en": "Identify geometric cavities in an existing protein structure and export native pocket annotations.",
+  "tags": [
+    "protein structure",
+    "Fpocket",
+    "structure analysis"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "fpocket:1.0"
+  }
+}

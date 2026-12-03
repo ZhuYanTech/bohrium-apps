@@ -1,0 +1,9 @@
+{
+  "version": "2024.07.30",
+  "archive": "https://conda.anaconda.org/bioconda/linux-64/usalign-2024.07.30-hdbdd923_0.tar.bz2",
+  "sha256": "258e604bc91bb7529842db467a4955a708fbbe20aa8264a20d7a7616d57c5f08",
+  "files": {
+    "bin/USalign": "USalign",
+    "info/licenses/LICENSE": "LICENSE-USALIGN.txt"
+  }
+}

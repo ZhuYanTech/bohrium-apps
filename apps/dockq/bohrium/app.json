@@ -1,0 +1,19 @@
+{
+  "app_id": "dockq",
+  "name": "dockq",
+  "version": "1.0.0",
+  "display_name_zh": "DockQ 结构对接质量评分",
+  "display_name_en": "DockQ Structural Comparison",
+  "description_zh": "用参考结构评估已生成的复合物结构，导出整体及各界面的 DockQ 原生报告。",
+  "description_en": "Evaluate an existing complex model against a reference structure and export native DockQ reports.",
+  "tags": [
+    "DockQ",
+    "protein structure",
+    "structure validation"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "dockq:1.0"
+  }
+}

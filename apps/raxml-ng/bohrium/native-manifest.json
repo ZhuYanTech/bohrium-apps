@@ -1,0 +1,9 @@
+{
+  "version": "2.0.4",
+  "archive": "https://github.com/amkozlov/raxml-ng/releases/download/2.0.4/raxml-ng_v2.0.4_linux_x86_64.zip",
+  "sha256": "5167dcd9c4e91367cded06807cf577285d0a1e5984f6177bb720bfe53a0a5d6d",
+  "files": {
+    "raxml-ng": "raxml-ng",
+    "LICENSE.txt": "LICENSE-RAXML-NG.txt"
+  }
+}

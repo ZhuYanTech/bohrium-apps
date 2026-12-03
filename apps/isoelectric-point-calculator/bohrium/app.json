@@ -1,0 +1,19 @@
+{
+  "app_id": "isoelectric-point-calculator",
+  "name": "isoelectric-point-calculator",
+  "version": "1.0.0",
+  "display_name_zh": "蛋白质与多肽等电点计算",
+  "display_name_en": "Protein and Peptide Isoelectric Point",
+  "description_zh": "计算每条蛋白质或多肽序列的理论等电点，可选择 Biopython 或 EMBOSS 标度。",
+  "description_en": "Estimate theoretical isoelectric points for proteins or peptides using Biopython or EMBOSS scales.",
+  "tags": [
+    "protein",
+    "isoelectric point",
+    "pKa"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "isoelectric-point-calculator:1.0"
+  }
+}
