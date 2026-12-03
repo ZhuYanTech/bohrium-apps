@@ -5,5 +5,10 @@
   "files": {
     "raxml-ng": "raxml-ng",
     "LICENSE.txt": "LICENSE-RAXML-NG.txt"
+  },
+  "vendored_artifact": {
+    "path": "assets/raxml-ng-linux-amd64.gz",
+    "sha256": "5d0a7d6396a66082523ba6a1c58bc30dc13354a789b83945d69ee09f4ae882b8",
+    "architecture": "linux/amd64"
   }
 }

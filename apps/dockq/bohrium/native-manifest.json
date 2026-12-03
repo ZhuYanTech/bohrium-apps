@@ -1,0 +1,17 @@
+{
+  "version": "2.1.3",
+  "archive": "https://files.pythonhosted.org/packages/c1/a5/df80285b0f2e5b94562ccc1656ba8f3eaff34f7428ea04f26dad28894ae0/dockq-2.1.3.tar.gz",
+  "sha256": "50c4e2b4bced3bf865b12061ec0b56e23de1383dc70b445441848224f6c72c0d",
+  "build_interpreter": "CPython 3.11",
+  "compiler": "GCC 12",
+  "build_dependencies": [
+    "Cython 3.3.2",
+    "NumPy 1.26.4",
+    "setuptools 84.2.1"
+  ],
+  "vendored_artifact": {
+    "path": "assets/dockq-2.1.3-cp311-cp311-linux_x86_64.whl",
+    "sha256": "5b723749ae0dc9eb89f2b12d062f0b264243886701df2aa46959774df252077a",
+    "architecture": "linux/amd64"
+  }
+}

@@ -5,5 +5,10 @@
   "files": {
     "bin/USalign": "USalign",
     "info/licenses/LICENSE": "LICENSE-USALIGN.txt"
+  },
+  "vendored_artifact": {
+    "path": "assets/USalign-linux-amd64.gz",
+    "sha256": "96a88c4796349c28134e52d0ee8534dd2c28fa781b735b3d4d1a9bdb05d48474",
+    "architecture": "linux/amd64"
   }
 }
