@@ -14,6 +14,17 @@
   "docker": {
     "entrypoint": "/app/launching.py",
     "python_interpreter": "/usr/local/bin/python3",
-    "image": "smiles-to-pdbqt:1.0"
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/smiles-to-pdbqt:1.0",
+    "image_id": 205761,
+    "digest": "sha256:e381d2d1e6b2cac75954cc6e6b35f9d81060c779b3ac72085116dd7d52f28fe9",
+    "source_revision": "7b248d13e4e4ab32564054ee75371a46e5156698",
+    "build_mode": "remote",
+    "architecture": "linux/amd64",
+    "runtime_parent": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/sdf-to-pdbqt@sha256:1a14d061c22fddb3554379b08251c2d8993d8bfdc10dc34d1e538ae6339f436d"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/smiles-to-pdbqt",
+    "version": "1.0.0"
   }
 }

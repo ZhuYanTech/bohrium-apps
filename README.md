@@ -13,12 +13,27 @@
 
 ## 已上架应用
 
+[本批发布验收 · 2026-12-03](RELEASE-2026-12-03.md)
+
 [本批发布验收清单](RELEASE-2026-12-01.md)
 
 2026-12-01 核对了 App 广场、公开详情页及发布版本。每项链接到对应源码。
 
 | 玻尔 App | 已发布版本 | 源码目录 |
 | --- | --- | --- |
+| [SMILES 转 PDBQT](https://www.bohrium.com/apps/smiles-to-pdbqt) | 1.0.0 | [apps/smiles-to-pdbqt/](apps/smiles-to-pdbqt/) |
+| [MAFFT 多序列比对](https://www.bohrium.com/apps/mafft) | 1.0.0 | [apps/mafft/](apps/mafft/) |
+| [SDF 转 PDBQT](https://www.bohrium.com/apps/sdf-to-pdbqt) | 1.0.0 | [apps/sdf-to-pdbqt/](apps/sdf-to-pdbqt/) |
+| [蛋白质理论切割位点](https://www.bohrium.com/apps/peptide-cutter) | 1.0.0 | [apps/peptide-cutter/](apps/peptide-cutter/) |
+| [SMILES 转 MOL2](https://www.bohrium.com/apps/smiles-to-mol2) | 1.0.0 | [apps/smiles-to-mol2/](apps/smiles-to-mol2/) |
+| [SDF 转 SMILES](https://www.bohrium.com/apps/sdf-to-smiles) | 1.0.0 | [apps/sdf-to-smiles/](apps/sdf-to-smiles/) |
+| [蛋白质理化参数](https://www.bohrium.com/apps/protein-parameters) | 1.0.0 | [apps/protein-parameters/](apps/protein-parameters/) |
+| [PDB 实验结构下载](https://www.bohrium.com/apps/pdb-download) | 1.0.0 | [apps/pdb-download/](apps/pdb-download/) |
+| [RNA 转 DNA 记号](https://www.bohrium.com/apps/rna-to-dna) | 1.0.0 | [apps/rna-to-dna/](apps/rna-to-dna/) |
+| [CSV 转 FASTA](https://www.bohrium.com/apps/csv-to-fasta) | 1.0.0 | [apps/csv-to-fasta/](apps/csv-to-fasta/) |
+| [开放阅读框查找](https://www.bohrium.com/apps/orf-finder) | 1.0.0 | [apps/orf-finder/](apps/orf-finder/) |
+| [FASTA 转 FASTQ](https://www.bohrium.com/apps/fasta-to-fastq) | 1.0.0 | [apps/fasta-to-fastq/](apps/fasta-to-fastq/) |
+| [氨基酸组成统计](https://www.bohrium.com/apps/amino-acid-composition) | 1.0.0 | [apps/amino-acid-composition/](apps/amino-acid-composition/) |
 | [DSSP 蛋白质二级结构注释](https://www.bohrium.com/apps/dssp) | 1.0.0 | [apps/dssp/](apps/dssp/) |
 | [分子动力学轨迹分析](https://www.bohrium.com/apps/md-trajectory-analysis) | 1.0.0 | [apps/md-trajectory-analysis/](apps/md-trajectory-analysis/) |
 | [PeptideBuilder 理想化肽链构象](https://www.bohrium.com/apps/peptidebuilder) | 1.0.0 | [apps/peptidebuilder/](apps/peptidebuilder/) |
@@ -121,12 +136,27 @@ Repository: https://github.com/ZhuYanTech/bohrium-apps
 
 ## Published apps
 
+[Current batch release checklist · 2026-12-03](RELEASE-2026-12-03.md)
+
 [Current batch release checklist](RELEASE-2026-12-01.md)
 
 Bohrium Marketplace listings, public pages, and published versions were verified on 2026-12-01.
 
 | Bohrium app | Published version | Source directory |
 | --- | --- | --- |
+| [SMILES to PDBQT](https://www.bohrium.com/apps/smiles-to-pdbqt) | 1.0.0 | [apps/smiles-to-pdbqt/](apps/smiles-to-pdbqt/) |
+| [MAFFT Multiple Sequence Alignment](https://www.bohrium.com/apps/mafft) | 1.0.0 | [apps/mafft/](apps/mafft/) |
+| [SDF to PDBQT](https://www.bohrium.com/apps/sdf-to-pdbqt) | 1.0.0 | [apps/sdf-to-pdbqt/](apps/sdf-to-pdbqt/) |
+| [Peptide Cleavage Site Mapping](https://www.bohrium.com/apps/peptide-cutter) | 1.0.0 | [apps/peptide-cutter/](apps/peptide-cutter/) |
+| [SMILES to MOL2](https://www.bohrium.com/apps/smiles-to-mol2) | 1.0.0 | [apps/smiles-to-mol2/](apps/smiles-to-mol2/) |
+| [SDF to SMILES](https://www.bohrium.com/apps/sdf-to-smiles) | 1.0.0 | [apps/sdf-to-smiles/](apps/sdf-to-smiles/) |
+| [Protein Physicochemical Parameters](https://www.bohrium.com/apps/protein-parameters) | 1.0.0 | [apps/protein-parameters/](apps/protein-parameters/) |
+| [PDB Structure Download](https://www.bohrium.com/apps/pdb-download) | 1.0.0 | [apps/pdb-download/](apps/pdb-download/) |
+| [RNA to DNA Notation](https://www.bohrium.com/apps/rna-to-dna) | 1.0.0 | [apps/rna-to-dna/](apps/rna-to-dna/) |
+| [CSV to FASTA](https://www.bohrium.com/apps/csv-to-fasta) | 1.0.0 | [apps/csv-to-fasta/](apps/csv-to-fasta/) |
+| [Open Reading Frame Finder](https://www.bohrium.com/apps/orf-finder) | 1.0.0 | [apps/orf-finder/](apps/orf-finder/) |
+| [FASTA to FASTQ](https://www.bohrium.com/apps/fasta-to-fastq) | 1.0.0 | [apps/fasta-to-fastq/](apps/fasta-to-fastq/) |
+| [Amino Acid Composition](https://www.bohrium.com/apps/amino-acid-composition) | 1.0.0 | [apps/amino-acid-composition/](apps/amino-acid-composition/) |
 | [DSSP Protein Secondary Structure](https://www.bohrium.com/apps/dssp) | 1.0.0 | [apps/dssp/](apps/dssp/) |
 | [Molecular Dynamics Trajectory Analysis](https://www.bohrium.com/apps/md-trajectory-analysis) | 1.0.0 | [apps/md-trajectory-analysis/](apps/md-trajectory-analysis/) |
 | [PeptideBuilder Idealized Peptide Geometry](https://www.bohrium.com/apps/peptidebuilder) | 1.0.0 | [apps/peptidebuilder/](apps/peptidebuilder/) |

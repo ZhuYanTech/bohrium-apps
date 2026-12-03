@@ -14,6 +14,16 @@
   "docker": {
     "entrypoint": "/app/launching.py",
     "python_interpreter": "/usr/local/bin/python3",
-    "image": "fasta-to-fastq:1.0"
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/fasta-to-fastq:1.0",
+    "image_id": 205707,
+    "digest": "sha256:5647cca248c7ac57516cda3954ddb854968f9af964afaf2afffb122a21d47cb0",
+    "source_revision": "41d5f2a02d5dcf17e2dc8c3d8dfc360c9aa132e3",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/fasta-to-fastq",
+    "version": "1.0.0"
   }
 }

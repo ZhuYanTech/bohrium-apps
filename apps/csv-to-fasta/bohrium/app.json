@@ -14,6 +14,16 @@
   "docker": {
     "entrypoint": "/app/launching.py",
     "python_interpreter": "/usr/local/bin/python3",
-    "image": "csv-to-fasta:1.0"
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/csv-to-fasta:1.0",
+    "image_id": 205710,
+    "digest": "sha256:3381974b8265f88a1b73142ad46512893d68857469128018c2089c4cbfddd9f0",
+    "source_revision": "41d5f2a02d5dcf17e2dc8c3d8dfc360c9aa132e3",
+    "build_mode": "local",
+    "architecture": "linux/amd64"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/csv-to-fasta",
+    "version": "1.0.0"
   }
 }

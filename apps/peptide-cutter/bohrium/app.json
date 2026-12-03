@@ -14,6 +14,17 @@
   "docker": {
     "entrypoint": "/app/launching.py",
     "python_interpreter": "/usr/local/bin/python3",
-    "image": "peptide-cutter:1.0"
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/peptide-cutter:1.0",
+    "image_id": 205756,
+    "digest": "sha256:a0279eee9831b5b7bcb29aed1f4556092a5ae4d68ae323da05b64d52647cafc8",
+    "source_revision": "7b248d13e4e4ab32564054ee75371a46e5156698",
+    "build_mode": "remote",
+    "architecture": "linux/amd64",
+    "runtime_parent": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/rna-to-dna@sha256:3df613766606894306ce72608d4649f18ab9513c7e2529c4b417e6c0c0f320ab"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/peptide-cutter",
+    "version": "1.0.0"
   }
 }

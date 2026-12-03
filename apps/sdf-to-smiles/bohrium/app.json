@@ -14,6 +14,17 @@
   "docker": {
     "entrypoint": "/app/launching.py",
     "python_interpreter": "/usr/local/bin/python3",
-    "image": "sdf-to-smiles:1.0"
+    "image": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/sdf-to-smiles:1.0",
+    "image_id": 205754,
+    "digest": "sha256:1a43621162674985a91ac9e1500a23ddc66d4b0cc50a2f9043741842dcb2d28c",
+    "source_revision": "7b248d13e4e4ab32564054ee75371a46e5156698",
+    "build_mode": "remote",
+    "architecture": "linux/amd64",
+    "runtime_parent": "registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/molecular-descriptors@sha256:18aaeba0daf40b0723cd6c7fdba8962d901e493d2b1810776471c856afd8395c"
+  },
+  "publication": {
+    "status": "published",
+    "url": "https://www.bohrium.com/apps/sdf-to-smiles",
+    "version": "1.0.0"
   }
 }

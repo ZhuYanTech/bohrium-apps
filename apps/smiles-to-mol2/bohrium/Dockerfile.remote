@@ -1,0 +1,6 @@
+FROM registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/open-babel@sha256:e57806329ba7e9f4fc3395112c17e1cc3aadeda694b88aa14c68c54356d00304
+LABEL org.opencontainers.image.source="https://github.com/ZhuYanTech/bohrium-apps" org.opencontainers.image.revision="7b248d13e4e4ab32564054ee75371a46e5156698"
+WORKDIR /app
+# Install this application's entry point from the published commit.
+ADD https://raw.githubusercontent.com/ZhuYanTech/bohrium-apps/7b248d13e4e4ab32564054ee75371a46e5156698/apps/smiles-to-mol2/launching.py /app/launching.py
+ADD https://raw.githubusercontent.com/ZhuYanTech/bohrium-apps/7b248d13e4e4ab32564054ee75371a46e5156698/apps/smiles-to-mol2/tool.py /app/tool.py

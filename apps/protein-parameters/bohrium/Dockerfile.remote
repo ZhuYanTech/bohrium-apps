@@ -1,0 +1,6 @@
+FROM registry.dp.tech/dptech/dp/native/prod-4812217/4733004/zhuyan-xlab/orf-finder@sha256:12d8399c08bfec733f648b98fa01558ef30d9d8852cb3bbfac5324d8bf5c411a
+LABEL org.opencontainers.image.source="https://github.com/ZhuYanTech/bohrium-apps" org.opencontainers.image.revision="7b248d13e4e4ab32564054ee75371a46e5156698"
+WORKDIR /app
+# Install this application's entry point from the published commit.
+ADD https://raw.githubusercontent.com/ZhuYanTech/bohrium-apps/7b248d13e4e4ab32564054ee75371a46e5156698/apps/protein-parameters/launching.py /app/launching.py
+ADD https://raw.githubusercontent.com/ZhuYanTech/bohrium-apps/7b248d13e4e4ab32564054ee75371a46e5156698/apps/protein-parameters/tool.py /app/tool.py
