@@ -42,7 +42,8 @@ def run(options, output):
         count=0
         if native.is_dir():
             shutil.copytree(native,output/"pockets",dirs_exist_ok=True)
-            count=len(list(native.rglob("pocket*_atm.pdb")))
+            # Fpocket always writes one vertex file per pocket, even for mmCIF output.
+            count=sum(1 for item in native.rglob("pocket*_vert.pqr") if item.is_file())
         (output/"summary.json").write_text(json.dumps({"pocket_coordinate_files":count,"output_created":native.is_dir()}),encoding="utf-8")
         if not native.is_dir():
             raise RuntimeError("Fpocket did not generate its native result directory. See fpocket.log.")
