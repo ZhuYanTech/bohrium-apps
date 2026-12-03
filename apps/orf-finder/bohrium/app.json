@@ -1,0 +1,19 @@
+{
+  "app_id": "orf-finder",
+  "name": "orf-finder",
+  "version": "1.0.0",
+  "display_name_zh": "开放阅读框查找",
+  "display_name_en": "Open Reading Frame Finder",
+  "description_zh": "在已有 DNA 序列中按阅读框标记完整开放阅读框，导出原序列坐标和翻译注释。",
+  "description_en": "Annotate complete open reading frames in existing DNA with coordinates and translations.",
+  "tags": [
+    "DNA",
+    "sequence processing",
+    "FASTA"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "orf-finder:1.0"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "app_id": "fasta-to-fastq",
+  "name": "fasta-to-fastq",
+  "version": "1.0.0",
+  "display_name_zh": "FASTA 转 FASTQ",
+  "display_name_en": "FASTA to FASTQ",
+  "description_zh": "为现有 FASTA 记录添加明确标注的模拟 Phred 质量分数，导出 FASTQ。",
+  "description_en": "Add explicitly synthetic Phred quality scores to existing FASTA records and export FASTQ.",
+  "tags": [
+    "FASTA",
+    "FASTQ",
+    "file utilities"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "fasta-to-fastq:1.0"
+  }
+}

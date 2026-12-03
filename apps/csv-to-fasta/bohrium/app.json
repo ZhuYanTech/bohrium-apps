@@ -1,0 +1,19 @@
+{
+  "app_id": "csv-to-fasta",
+  "name": "csv-to-fasta",
+  "version": "1.0.0",
+  "display_name_zh": "CSV 转 FASTA",
+  "display_name_en": "CSV to FASTA",
+  "description_zh": "将 CSV 或 TSV 序列表转换成 FASTA，可选择标题列、序列列、分隔符和换行格式。",
+  "description_en": "Turn a CSV or TSV sequence table into FASTA with selectable identifier and sequence columns.",
+  "tags": [
+    "FASTA",
+    "CSV",
+    "file utilities"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "csv-to-fasta:1.0"
+  }
+}

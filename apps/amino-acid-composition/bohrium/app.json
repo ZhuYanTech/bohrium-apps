@@ -1,0 +1,19 @@
+{
+  "app_id": "amino-acid-composition",
+  "name": "amino-acid-composition",
+  "version": "1.0.0",
+  "display_name_zh": "氨基酸组成统计",
+  "display_name_en": "Amino Acid Composition",
+  "description_zh": "统计每条蛋白质序列中 20 种标准氨基酸的个数，可同时报告百分比。",
+  "description_en": "Count the 20 standard amino acids in each protein sequence, with optional percentages.",
+  "tags": [
+    "amino acids",
+    "protein",
+    "FASTA"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "amino-acid-composition:1.0"
+  }
+}
