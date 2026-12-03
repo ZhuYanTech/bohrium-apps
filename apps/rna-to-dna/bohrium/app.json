@@ -1,0 +1,19 @@
+{
+  "app_id": "rna-to-dna",
+  "name": "rna-to-dna",
+  "version": "1.0.0",
+  "display_name_zh": "RNA 转 DNA 记号",
+  "display_name_en": "RNA to DNA Notation",
+  "description_zh": "将 RNA 序列中的尿嘧啶记号 U 转为胸腺嘧啶记号 T，保留链方向并导出 FASTA。",
+  "description_en": "Replace U with T in RNA sequences, preserve strand orientation and export FASTA.",
+  "tags": [
+    "RNA",
+    "FASTA",
+    "sequence processing"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "rna-to-dna:1.0"
+  }
+}
