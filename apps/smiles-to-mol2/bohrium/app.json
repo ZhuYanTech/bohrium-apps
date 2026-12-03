@@ -1,0 +1,19 @@
+{
+  "app_id": "smiles-to-mol2",
+  "name": "smiles-to-mol2",
+  "version": "1.0.0",
+  "display_name_zh": "SMILES 转 MOL2",
+  "display_name_en": "SMILES to MOL2",
+  "description_zh": "使用 Open Babel 从已有小分子 SMILES 生成三维坐标并导出 Tripos MOL2。",
+  "description_en": "Generate 3D coordinates from existing small-molecule SMILES and export Tripos MOL2 with Open Babel.",
+  "tags": [
+    "SMILES",
+    "MOL2",
+    "Open Babel"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "smiles-to-mol2:1.0"
+  }
+}

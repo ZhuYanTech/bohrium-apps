@@ -1,0 +1,19 @@
+{
+  "app_id": "pdb-to-mol2",
+  "name": "pdb-to-mol2",
+  "version": "1.0.0",
+  "display_name_zh": "PDB 转 MOL2",
+  "display_name_en": "PDB to MOL2",
+  "description_zh": "使用 Open Babel 将 PDB 或 ENT 坐标转换为 Tripos MOL2，保留原有坐标。",
+  "description_en": "Convert existing PDB or ENT coordinates to Tripos MOL2 using Open Babel.",
+  "tags": [
+    "PDB",
+    "MOL2",
+    "Open Babel"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "pdb-to-mol2:1.0"
+  }
+}

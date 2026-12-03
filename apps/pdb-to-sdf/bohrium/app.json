@@ -1,0 +1,19 @@
+{
+  "app_id": "pdb-to-sdf",
+  "name": "pdb-to-sdf",
+  "version": "1.0.0",
+  "display_name_zh": "PDB 转 SDF",
+  "display_name_en": "PDB to SDF",
+  "description_zh": "将已有配体或小肽的 PDB 坐标转换为 SDF，可控制邻近成键与氢原子移除。",
+  "description_en": "Convert existing ligand or peptide PDB coordinates to SDF with proximity bonding and hydrogen controls.",
+  "tags": [
+    "PDB",
+    "SDF",
+    "RDKit"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "pdb-to-sdf:1.0"
+  }
+}

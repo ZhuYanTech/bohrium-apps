@@ -1,0 +1,19 @@
+{
+  "app_id": "sdf-to-smiles",
+  "name": "sdf-to-smiles",
+  "version": "1.0.0",
+  "display_name_zh": "SDF 转 SMILES",
+  "display_name_en": "SDF to SMILES",
+  "description_zh": "从现有 SDF 记录导出规范化 SMILES，并记录各条记录的处理状态。",
+  "description_en": "Extract canonical isomeric SMILES from existing SDfile records and report conversion status.",
+  "tags": [
+    "SMILES",
+    "SDF",
+    "RDKit"
+  ],
+  "docker": {
+    "entrypoint": "/app/launching.py",
+    "python_interpreter": "/usr/local/bin/python3",
+    "image": "sdf-to-smiles:1.0"
+  }
+}
